@@ -28,7 +28,7 @@ Push auf `main` → GitHub Actions deployed automatisch auf GitHub Pages.
 ├── CLAUDE.md                # Buildbook (Designvertrag, Code-Hygiene, Performance-Budget)
 ├── assets/
 │   ├── css/style.css        # Komplettes Stylesheet
-│   ├── js/main.js           # Cursor · Scroll-Video · Three.js · Form
+│   ├── js/main.js           # Scroll-Video · Navigation · Betreffzeile
 │   ├── video/{hero,scroll}.mp4
 │   └── images/
 └── .github/workflows/deploy.yml

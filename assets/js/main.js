@@ -175,29 +175,6 @@
     heroIO.observe(heroSection);
   }
 
-  /* ---------- HERO TELEMETRY (only while visible) ---------- */
-  const rpmEl = $("#rpm");
-  const spdEl = $("#spd");
-  let telemetryActive = false;
-  if (rpmEl && spdEl && !reduce && "IntersectionObserver" in window) {
-    let timer = null;
-    const teleIO = new IntersectionObserver((entries) => {
-      entries.forEach((e) => {
-        if (e.isIntersecting && !timer) {
-          timer = setInterval(() => {
-            const base = 12480;
-            rpmEl.textContent = (base + Math.floor(Math.random() * 200 - 100))
-              .toLocaleString("en-US").replace(",", " ");
-            spdEl.textContent = 328 + Math.floor(Math.random() * 8 - 4);
-          }, 220);
-        } else if (!e.isIntersecting && timer) {
-          clearInterval(timer); timer = null;
-        }
-      });
-    }, { threshold: 0.05 });
-    teleIO.observe(heroSection);
-  }
-
   /* ---------- FOOTER CLOCK ---------- */
   // Sekundentakt nur, solange die Uhr wirklich sichtbar ist (§7: kein
   // setInterval ohne Off-Screen-Gate). Der Footer steht auf jeder Seite ganz
@@ -237,94 +214,154 @@
     }
   }
 
-  /* ---------- CONTACT FORM ---------- */
-  // POST an die Supabase Edge Function (axion-mail → Strato SMTP). Solange
-  // CONTACT_ENDPOINT leer ist, greift der mailto-Fallback an info@axion-studio.de.
-  const CONTACT_ENDPOINT = "https://qcbarlmhsgupeqwehnwe.supabase.co/functions/v1/axion-mail";
-  const form = $("#contactForm");
-  const status = $("#formStatus");
-  if (form) {
-    const setStatus = (msg, kind) => {
-      status.textContent = msg;
-      status.classList.remove("is-ok", "is-err");
-      if (kind) status.classList.add(kind);
+  /* ---------- BETREFFZEILE (index #contact, kontakt #mail) ---------- */
+  // Jede Zeile ist im HTML schon ein fertiger mailto-Link und funktioniert ohne
+  // dieses Skript. Es führt nur den Balken, übersetzt den Mail-Entwurf und hilft
+  // weiter, wenn auf dem Gerät kein Mailprogramm aufgeht.
+  const subject = $(".subject");
+  if (subject) {
+    const stage = $(".subject__stage", subject);
+    const bar = $(".subject__bar", stage);
+    const lines = $$(".subject__line", stage);
+
+    let on = 0;
+    const choose = (n, intro = false) => {
+      if (n === on && !intro && !stage.classList.contains("is-waiting")) return;
+      on = n;
+      stage.classList.remove("is-waiting");
+      stage.classList.toggle("is-intro", intro);
+      bar.style.setProperty("--i", n);
+      lines.forEach((l, i) => l.classList.toggle("is-on", i === n));
     };
-    form.addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const data = new FormData(form);
-      const name = data.get("name")?.toString().trim() || "";
-      const email = data.get("email")?.toString().trim() || "";
-      const msg = data.get("message")?.toString().trim() || "";
-      const consent = data.get("consent");
-      const company = data.get("company")?.toString().trim() || "";
-      const services = data.getAll("service").map(String);
-      const budget = data.get("budget")?.toString() || "";
-      const website = data.get("website")?.toString() || "";  // honeypot
 
-      if (!name || !email || !msg || !consent) {
-        setStatus("// ERROR — Bitte Name, E-Mail, Briefing und die Bestätigung ausfüllen.", "is-err");
-        return;
+    // Womit der Besucher gerade rollt: "mouse", "touch" oder gar nicht. Rollt die Seite
+    // von selbst (erstes Bild, Tabulator, Sprung zur Hilfe), ziehen fremde Zeilen unter
+    // dem ruhenden Zeiger oder durch die Bildmitte; der Balken bleibt dann stehen.
+    // (hover: none) taugt dafür nicht: Firefox meldet das am Touch-PC auch mit Maus.
+    let by = "";
+    window.addEventListener("wheel", () => { by = "mouse"; }, { passive: true });
+    window.addEventListener("touchmove", () => { by = "touch"; }, { passive: true });
+    lines.forEach((line, n) => {
+      // Ein Finger meldet sich schon beim Aufsetzen, also bei jedem Wisch. Er wählt
+      // erst mit dem Antippen.
+      line.addEventListener("pointerenter", (e) => { if (by === "mouse" && e.pointerType !== "touch") choose(n); });
+      // Safari meldet pointermove auch, wenn nur die Seite unter dem Zeiger rollt.
+      line.addEventListener("pointermove", (e) => {
+        if (e.pointerType === "touch" || !(e.movementX || e.movementY)) return;
+        by = "mouse";
+        choose(n);
+      });
+      line.addEventListener("focus", () => { by = ""; choose(n); });
+      line.addEventListener("click", () => choose(n));
+    });
+
+    // Am Handy ist neben dem WhatsApp-Knopf kein Platz: Er weicht, solange „Mail
+    // schreiben“ unter ihm liegt. Manche Samsung-Handys melden hover, daher auch coarse.
+    const phone = window.matchMedia("(hover: none), (pointer: coarse)").matches && window.innerWidth < 1024;
+    if (phone && "IntersectionObserver" in window) {
+      document.body.classList.add("on-subject");
+      new IntersectionObserver((entries) => {
+        document.body.classList.toggle("on-subject", entries.pop().isIntersecting);
+      }, { rootMargin: "-85% 0px 0px 0px" }).observe($(".subject__go", bar));
+    }
+
+    // Mit eigenen Buchstabenabständen (WCAG 1.4.12) passt "Betreff:" nicht mehr vor den Satz.
+    const key = $(".subject__key", bar);
+    const fit = () => stage.classList.toggle("is-spaced", key.offsetWidth > 3.4 * parseFloat(getComputedStyle(key).fontSize));
+    document.fonts.ready.then(() => new ResizeObserver(() => requestAnimationFrame(fit)).observe(key));
+
+    if (!reduce && "IntersectionObserver" in window) {
+      // Auf kontakt.html steht is-intro schon im HTML: Dort ist der Balken im
+      // ersten Bild und tritt ohne Skript auf. Sonst wartet er, bis man da ist.
+      if (!stage.classList.contains("is-intro")) {
+        stage.classList.add("is-waiting");
+        lines[0].classList.remove("is-on");
+        new IntersectionObserver((entries, io) => {
+          if (!entries.some((e) => e.isIntersecting)) return;
+          io.disconnect();
+          if (stage.classList.contains("is-waiting")) choose(0, true);
+        }, { threshold: 0.6 }).observe(lines[0]);
       }
-      // Muss deckungsgleich mit isEmail() in supabase/functions/axion-mail/index.ts
-      // sein — sonst kommt der Nutzer durch die Client-Prüfung und kassiert erst
-      // vom Server ein "Ungültige E-Mail-Adresse".
-      if (email.length > 254 || !/^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,63}$/.test(email)) {
-        setStatus("// ERROR — E-Mail-Format ungültig.", "is-err");
-        return;
+      // Ein Finger kann nicht zeigen: Beim Wischen gilt die Zeile in der Bildmitte.
+      const mid = new IntersectionObserver((entries) => {
+        entries.forEach((e) => { if (e.isIntersecting && by === "touch") choose(lines.indexOf(e.target)); });
+      }, { rootMargin: "-45% 0px -54% 0px" });
+      lines.forEach((l) => mid.observe(l));
+    }
+
+    // i18n.js übersetzt Text, aber kein href. Der Entwurf zieht deshalb hier nach,
+    // sobald <html lang> gesetzt wird — so stimmt er auch bei Langdruck und Rechtsklick.
+    const DRAFT = {
+      de: ["Hallo Axion Studio,", "", "Worum es geht: ", "Bis wann: ", "Budget: ", "", "Viele Grüße", ""],
+      en: ["Hi Axion Studio,", "", "What it's about: ", "By when: ", "Budget: ", "", "Best regards", ""],
+    };
+    // Die Adresse kommt aus der Seite, damit eine Änderung im CMS überall ankommt.
+    // Ist das Feld dort leer oder verschrieben, gilt weiter die aus dem HTML.
+    const mail = $(".subject__mail", subject);
+    const drafts = $$('.subject a[href^="mailto:"], .nav__cta[href^="mailto:"]');
+    const home = drafts[0].getAttribute("href").slice(7).split("?")[0];
+    const syncDrafts = () => {
+      if (!/^[^\s@?&]+@[^\s@?&]+$/.test(mail.textContent.trim())) mail.textContent = home;
+      const body = encodeURIComponent((DRAFT[document.documentElement.lang] || DRAFT.de).join("\r\n"));
+      drafts.forEach((a) => {
+        const text = $(".subject__text", a);
+        const title = text ? `subject=${encodeURIComponent(text.textContent.replace(/\s+/g, " ").trim())}&` : "";
+        a.href = `mailto:${mail.textContent.trim()}?${title}body=${body}`;
+      });
+    };
+    syncDrafts();
+    new MutationObserver(syncDrafts).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
+
+    const foot = $(".subject__foot", subject);
+    const copy = $(".subject__copy", foot);
+    const status = $("[role=status]", foot);
+    // Alle Fassungen stehen übersetzt im HTML; hier wird nur umgeschaltet und angesagt.
+    const hint = (when) => {
+      $$(".subject__hint p", foot).forEach((p) => {
+        p.classList.toggle("is-on", p.dataset.when === when);
+        if (p.dataset.when === when) status.textContent = p.textContent;
+      });
+    };
+
+    // Geht ein Mailprogramm oder ein Webmail-Tab auf, verliert die Seite den Fokus.
+    // Bleibt er, ist wohl keins eingerichtet: dann die Adresse ins Bild holen.
+    let stuck = 0;
+    const left = () => clearTimeout(stuck);
+    window.addEventListener("blur", left);
+    document.addEventListener("visibilitychange", left);
+    drafts.forEach((a) => a.addEventListener("click", () => {
+      const from = window.scrollY;
+      left();
+      stuck = setTimeout(() => {
+        foot.classList.add("is-stuck");
+        hint("idle");
+        const r = foot.getBoundingClientRect();
+        if (r.top >= 0 && r.bottom <= window.innerHeight) return;
+        // Wer inzwischen selbst weitergeblättert hat, wird nicht zurückgeholt.
+        if (Math.abs(window.scrollY - from) > 80) return;
+        by = "";
+        const top = window.scrollY + r.top - Math.max(80, window.innerHeight - r.height - 96);
+        if (lenis) lenis.scrollTo(top, { duration: 1.2 });
+        else window.scrollTo(0, top);
+      }, 2500);
+    }));
+
+    copy.hidden = false;
+    copy.addEventListener("click", async () => {
+      left();
+      let copied = true;
+      try {
+        await navigator.clipboard.writeText(mail.textContent.trim());
+      } catch (_) {
+        // In-App-Browser sperren die Zwischenablage gern: dann der alte Weg über
+        // die Markierung. Scheitert auch der, bleibt die Adresse markiert stehen.
+        getSelection().selectAllChildren(mail);
+        copied = document.execCommand("copy");
       }
-
-      const submit = form.querySelector('[type="submit"]');
-
-      if (CONTACT_ENDPOINT) {
-        setStatus("// SENDE SIGNAL …", null);
-        if (submit) submit.disabled = true;
-        // Ohne Abbruch hängt das Formular bei einem stillen Netzwerk-Stall
-        // unbegrenzt im Zustand "SENDE SIGNAL …" — Button gesperrt, ohne dass
-        // der Nutzer je eine Rückmeldung bekommt.
-        const ctrl = new AbortController();
-        const killer = setTimeout(() => ctrl.abort(), 20000);
-        try {
-          const res = await fetch(CONTACT_ENDPOINT, {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ name, email, company, services, budget, message: msg, website }),
-            signal: ctrl.signal,
-          });
-          const json = await res.json().catch(() => ({}));
-          if (res.ok && json.ok) {
-            setStatus("// SIGNAL EMPFANGEN — wir melden uns innerhalb von 24 h.", "is-ok");
-            form.reset();
-          } else if (res.status === 429) {
-            setStatus("// ERROR — Zu viele Anfragen in kurzer Zeit. Bitte in ein paar Minuten erneut versuchen oder direkt an info@axion-studio.de schreiben.", "is-err");
-          } else {
-            setStatus("// ERROR — " + (json.error || "Senden fehlgeschlagen. Schreib uns an info@axion-studio.de."), "is-err");
-          }
-        } catch (err) {
-          setStatus(
-            err && err.name === "AbortError"
-              ? "// ERROR — Zeitüberschreitung. Schreib uns an info@axion-studio.de."
-              : "// ERROR — Verbindung fehlgeschlagen. Schreib uns an info@axion-studio.de.",
-            "is-err",
-          );
-        } finally {
-          clearTimeout(killer);
-          if (submit) submit.disabled = false;
-        }
-        return;
-      }
-
-      // Fallback ohne Backend: mailto an info@axion-studio.de
-      setStatus("// ÖFFNE MAIL-CLIENT …", null);
-      const subject = encodeURIComponent(`Projekt-Anfrage — ${name}`);
-      const body = encodeURIComponent(
-        `Name: ${name}\nE-Mail: ${email}\nUnternehmen: ${company || "-"}\n` +
-        `Services: ${services.join(", ") || "-"}\nBudget: ${budget || "-"}\n\nBriefing:\n${msg}`
-      );
-      setTimeout(() => {
-        window.location.href = `mailto:info@axion-studio.de?subject=${subject}&body=${body}`;
-        setStatus("// MAIL-CLIENT GEÖFFNET.", "is-ok");
-        form.reset();
-      }, 500);
+      hint(copied ? "copied" : "marked");
+      if (!copied) return;
+      copy.classList.add("is-done");
+      setTimeout(() => copy.classList.remove("is-done"), 4000);
     });
   }
 
@@ -340,6 +377,10 @@
       // 'smooth'}) would run its own animation that fights Lenis's rAF scroll.
       if (lenis) lenis.scrollTo(el, { offset: -60, duration: 1.2 });
       else el.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+      // preventDefault nimmt dem Browser auch den Fokuswechsel ab: Ohne ihn springt
+      // der nächste Tabulator zurück nach oben, und der Skip-Link führt nirgendwohin.
+      if (el.tabIndex < 0) el.tabIndex = -1;
+      el.focus({ preventScroll: true });
     });
   });
 
@@ -433,24 +474,6 @@
       return;
     }
     if (!canvas) return;
-
-    /* Reel-reactive light (DESKTOP only — removed on mobile): drive --reel-flash
-       (0..1) continuously from the bg video's currentTime. It RISES as the black
-       car turns white (~11s) and FALLS as it turns dark (~13s); CSS maps it to
-       two banners opening from the CENTRE outward + a lighter SCREEN tone between
-       them (then closing again). */
-    {
-      const root = document.documentElement;
-      const ss = (a, b, x) => { const t = clamp((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
-      const whiteEnv = (t) => Math.max(0, Math.min(ss(10.9, 11.4, t), 1 - ss(11.7, 12.3, t)));
-      let last = -1;
-      const flashTick = () => {
-        requestAnimationFrame(flashTick);
-        const f = (video.duration && !document.hidden) ? whiteEnv(video.currentTime) : 0;
-        if (Math.abs(f - last) > 0.003) { last = f; root.style.setProperty("--reel-flash", f.toFixed(3)); }
-      };
-      requestAnimationFrame(flashTick);
-    }
 
     proxyScrub({
       wrap, video, canvas,
@@ -1161,11 +1184,6 @@
     window.addEventListener("resize", onScroll);
   })();
 
-  /* ---- THREE.JS block removed in v3 ----
-     The icosahedron + displacement shader was replaced with kinetic
-     typography phases + video color-treatments (above). Three.js CDN
-     tag was also removed from index.html.
-     -------------------------------------------------------------- */
   /* =========================================================
      GSAP REVEAL ANIMATIONS
      ========================================================= */
@@ -1201,7 +1219,7 @@
     // (Die frühere .work-Section gibt es nicht mehr — die Referenzen leben auf
     //  projekte.html. Der Reveal dafür stand hier noch und hat bei jedem
     //  Seitenaufruf zwei GSAP-Warnungen in die Konsole geschrieben.)
-    gsap.from(".contact__title", {
+    gsap.from(".contact .subject__title", {
       y: 80, opacity: 0, duration: 1.2, ease: "power3.out",
       scrollTrigger: { trigger: ".contact", start: "top 70%" },
     });

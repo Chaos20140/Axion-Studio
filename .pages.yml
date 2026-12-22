@@ -15,18 +15,14 @@ content:
         label: Kontaktdaten
         type: object
         fields:
-          - { name: email, label: "E-Mail (Anzeige)", type: string }
+          - { name: email, label: "E-Mail (Anzeige)", type: string, required: true }
           - { name: emailHref, label: "E-Mail-Link (mailto:…)", type: string }
-          - { name: phone, label: "Telefon (Anzeige)", type: string }
+          - { name: phone, label: "Telefon (Anzeige)", type: string, required: true }
           - { name: phoneHref, label: "Telefon-Link (tel:…)", type: string }
           - { name: whatsapp, label: "WhatsApp (Anzeige)", type: string }
           - { name: whatsappHref, label: "WhatsApp-Link (https://wa.me/…)", type: string }
           - { name: hours, label: "Erreichbar", type: string }
           - { name: response, label: "Antwortzeit", type: string }
-      - name: budget
-        label: "Budget-Stufen"
-        type: string
-        list: true
       - name: projekte
         label: Projekte
         type: object

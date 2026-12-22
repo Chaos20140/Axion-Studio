@@ -80,7 +80,7 @@ import * as THREE from "./vendor/three.module.js";
     { id: "design", label: "WEB DESIGN", kicker: "01 — CORE", title: "Web Design",
       cls: "CORE", dist: "01",
       text: "Konzept, Art Direction, UX/UI. Wir gestalten Interfaces, die deine Besucher führen und deine Marke unverwechselbar machen — klar, präzise, durchdacht. Art Direction · UX & UI · Design Systems · Prototyping.",
-      href: "kontakt.html", cta: "Briefing senden →",
+      href: "kontakt.html", cta: "Design anfragen →",
       radius: 0.50, orbit: 2.8, speed: 0.13, angle0: 0.6, tone: 0x2c3a4a, accent: 0x8fb3d6, type: 0 },
     { id: "dev", label: "DEVELOPMENT", kicker: "02 — BUILD", title: "Development",
       cls: "BUILD", dist: "02",
@@ -514,8 +514,8 @@ import * as THREE from "./vendor/three.module.js";
 
   const INTERACTIVE_SEL =
     "a, button, input, textarea, select, label, nav, .nav, .mobile-nav, " +
-    ".solar-panel, .footer, .contact__form, .nav__burger, .map-wrap, iframe, " +
-    ".chip, .field, [data-magnetic]";
+    ".solar-panel, .footer, .nav__burger, .map-wrap, iframe, " +
+    "[data-magnetic]";
 
   // Map a client point into the canvas/section, returning whether it is inside.
   const toLocalNdc = (cx, cy) => {

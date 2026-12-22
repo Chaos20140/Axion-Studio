@@ -115,9 +115,39 @@
     "Laufend": "Ongoing",
 
     // ---- contact (home) ----
-    "Lust auf eine": "Up for a",
-    "schnelle": "quick",
-    "Runde?": "lap?",
+    // Betreffzeile (index #contact, kontakt #mail) — jeder Satz besteht aus zwei Textknoten
+    "Du brauchst nur": "All you need is",
+    "einen Betreff.": "a subject line.",
+    "Lust auf eine schnelle Runde?": "Up for a quick lap?",
+    "Nimm den Satz, der passt. Deine Mail geht auf, die Stichworte stehen schon drin: was, bis wann, Budget. Du ergänzt nur noch.":
+      "Pick the line that fits. Your email opens with the prompts already in it: what, by when, budget. You just fill them in.",
+    "Betreff:": "Subject:",
+    "Mail schreiben:": "Write an email:",
+    "Wir brauchen": "We need",
+    "eine Website.": "a website.",
+    "Die alte Seite": "The old site",
+    "muss weg.": "has to go.",
+    "Ein Shop": "It's time to",
+    "muss her.": "sell online.",
+    "Wir wollen": "We want to",
+    "auffallen.": "stand out.",
+    "Die Seite": "Our site",
+    "braucht Pflege.": "needs upkeep.",
+    "Geht nichts auf oder das Falsche? Kopier die Adresse und schreib uns aus deinem Postfach.":
+      "Nothing opens, or the wrong app? Copy the address and write to us from your inbox.",
+    "Kopiert. Jetzt eine neue Mail anfangen und bei „An“ einfügen. Rein gehört: was, bis wann, Budget.":
+      "Copied. Now start a new email and paste it into “To”. What goes in: what, by when, budget.",
+    "Adresse markiert. Jetzt kopieren und in einer neuen Mail bei „An“ einfügen.":
+      "Address selected. Now copy it and paste it into “To” in a new email.",
+    "Adresse kopieren": "Copy address",
+    "Kopiert": "Copied",
+    "Nichts dabei?": "Nothing fits?",
+    "Schreib deinen eigenen Betreff.": "Write your own subject line.",
+    "Lieber reden?": "Rather talk?",
+    "Du schreibst.": "You write.",
+    "Wir antworten.": "We reply.",
+    "Wir lesen jede Zeile und melden uns spätestens am nächsten Werktag mit einer Einschätzung — ob wir der richtige Partner sind, was es kostet und wann wir starten können.":
+      "We read every line and get back to you by the next business day with an assessment — whether we're the right partner, what it costs, and when we can start.",
     "Schreib uns. In der Regel antworten wir innerhalb von 24 Stunden — persönlich und unverbindlich.":
       "Drop us a line. We usually reply within 24 hours — personally and with no obligation.",
     "— KANAL ÖFFNEN": "— OPEN A CHANNEL",
@@ -146,7 +176,6 @@
     "Wir arbeiten nicht im Vakuum — wir arbeiten mit": "We don't work in a vacuum — we work with",
     "starken Partnern": "strong partners",
     ".\n        Hier die Unternehmen, mit denen wir gemeinsam Projekte umsetzen.": ".\n        Here are the companies we deliver projects with.",
-    "schnelle Runde?": "quick lap?",
 
     // ---- about body ----
     "Manifest": "Manifesto",
@@ -214,7 +243,7 @@
     "Unscheinbar": "Unremarkable",
     "Unübersehbar.": "Unmissable.",
     "Dieselbe Maschine, zwei Gesichter: was eben noch im Dunkeln stand, fährt im nächsten Moment ins\n            Rampenlicht. Genau diesen Wechsel bauen wir für deine Marke — sichtbar, schnell, kompromisslos.": "Same machine, two faces: what stood in the dark a moment ago drives into the spotlight the next. That exact switch is what we build for your brand — visible, fast, uncompromising.",
-    "Briefing senden": "Send a brief",
+    "Mail schreiben": "Write an email",
 
     // ---- partner body ----
     "Unsere Partner": "Our Partners",
@@ -238,29 +267,11 @@
     // ---- kontakt body ----
     "Direct": "Direct",
     "Kontaktdaten": "Contact details",
-    "Du hast": "Got",
-    "30 Sekunden?": "30 seconds?",
-    "Schreib uns drei Sätze:": "Send us three sentences:",
-    "was du baust, bis wann, welches Budget": "what you're building, by when, what budget",
-    ". Wir melden uns spätestens am nächsten Werktag mit einer Einschätzung — ob wir der richtige Partner sind, was es kostet, und wann wir starten können.": ". We'll get back to you by the next business day with an assessment — whether we're the right partner, what it costs, and when we can start.",
-    "Keine Lust auf Formulare?": "Don't like forms?",
-    "Direkt-Mail genügt.": "A direct email is enough.",
-    "Wir lesen jede Zeile.": "We read every line.",
     "Standort & Map": "Location & map",
     "Die Garage.": "The garage.",
     "Vor-Ort-Meetings nach Vereinbarung — sonst läuft alles unkompliziert remote.": "On-site meetings by arrangement — otherwise everything runs smoothly remote.",
     "Adresse": "Address",
     "Anreise": "Getting here",
-    "Projekt-Anfrage": "Project enquiry",
-    "Schick uns ein": "Send us a",
-    "Briefing.": "brief.",
-    "Je präziser dein Briefing, desto schneller unsere Antwort.": "The more precise your brief, the faster our reply.",
-    "Dein vollständiger Name": "Your full name",
-    "Optional — Brand / Firma": "Optional — brand / company",
-    "Erzähl uns von deinem Projekt — Ziele, Timeline, Konkurrenz, alles.": "Tell us about your project — goals, timeline, competition, everything.",
-    "Ich habe die": "I have read the",
-    "zur Kenntnis genommen.": "and understood it.",
-    "Datenschutzerklärung": "privacy policy",
 
     // ---- angebot body ----
     "Was wir": "What we",
@@ -281,7 +292,7 @@
     "Three.js-Welten, Shader und Scroll-Storytelling — wie das System hier oben.": "Three.js worlds, shaders and scroll storytelling — like the system up here.",
     "Managed Hosting": "Managed hosting",
     "Schnelles Hosting, Updates, Backups und Monitoring — wir halten deine Seite am Laufen.": "Fast hosting, updates, backups and monitoring — we keep your site running.",
-    "Vom Brief zum Launch": "From brief to launch",
+    "Von der Mail zum Launch": "From email to launch",
     "Vier Etappen.": "Four stages.",
     "Kein Leerlauf.": "No idling.",
     "Kurze, sichtbare Etappen statt monatelanger Blackbox. Nach jeder Etappe gibt es\n              einen Stand zum Anfassen — du steuerst jederzeit mit.": "Short, visible stages instead of a months-long black box. After each stage there's something tangible — you steer along the way.",
@@ -302,9 +313,7 @@
     "00 MANIFEST": "00 MANIFESTO",
     "01 LEISTUNGEN": "01 SERVICES",
     "02 ABLAUF": "02 PROCESS",
-    "03 UNTERNEHMEN": "03 COMPANY",
     "04 KONTAKT": "04 CONTACT",
-    "06 BRIEFING": "06 BRIEF",
     "05 — PROJEKTE": "05 — PROJECTS",
     "04 — KANAL ÖFFNEN": "04 — OPEN A CHANNEL",
     "LEISTUNGEN": "SERVICES",
@@ -319,10 +328,8 @@
     "Telefon": "Phone",
     "HOSTING & WARTUNG": "HOSTING & MAINTENANCE",
     "— DAS CREDO": "— THE CREED",
-    ". Wir lesen jede Zeile.": ". We read every line.",
     "E-Mail": "Email",
     "E-Mail:": "Email:",
-    "02 E-MAIL": "02 EMAIL",
 
     // ---- about principle eyebrows ----
     "01 — Performance ist nicht verhandelbar.": "01 — Performance is non-negotiable.",
@@ -352,18 +359,16 @@
       "at a time. We're convinced that quality is a matter of attention — not team size.",
 
     // ---- home process steps (CMS) ----
-    "Ziele, Zielgruppe, Scope — ein klarer Brief.": "Goals, audience, scope — a clear brief.",
+    "Ziele, Zielgruppe, Umfang — ein klarer Plan.": "Goals, audience, scope — a clear plan.",
     "Sauberer Code, 60 fps, unter 2 Sekunden.": "Clean code, 60 fps, under 2 seconds.",
     "Deploy, Feinschliff, Übergabe.": "Deploy, polish, handover.",
 
     // ---- home / kontakt contact intros (CMS) ----
     "Schreib uns. In der Regel antworten wir innerhalb von 24 Stunden — persönlich und unverbindlich, ohne Bot und ohne Umwege.":
       "Drop us a line. We usually reply within 24 hours — personally and with no obligation, no bot, no detours.",
-    "Drei Sätze genügen: was du baust, bis wann, welches Budget. Du bekommst innerhalb von 24 Stunden eine persönliche Antwort — direkt vom Gründer.":
-      "Three sentences are enough: what you're building, by when, what budget. You'll get a personal reply within 24 hours — straight from the founder.",
+    "Ein Betreff und ein paar Stichworte genügen. In der Regel antworten wir innerhalb von 24 Stunden — persönlich, direkt vom Gründer.":
+      "A subject line and a few notes are enough. We usually reply within 24 hours — personally, straight from the founder.",
     "Sichtbarkeit ist kein Zufall.": "Visibility is no accident.",
-    "Direkt-Mail genügt": "A direct email is enough",
-    "Andere": "Other",
     "+49 176 76668002 — direkt schreiben": "+49 176 76668002 — message directly",
 
     // ---- contact details / map (CMS) ----
@@ -383,7 +388,7 @@
     "Bietet ihr auch Hosting und Wartung?": "Do you also offer hosting and maintenance?",
     "Ja. Auf Wunsch übernehmen wir schnelles, sicheres Hosting plus laufende Pflege — Updates, Backups und Monitoring laufen automatisch. Deine Seite bleibt erreichbar, aktuell und geschützt.": "Yes. On request we handle fast, secure hosting plus ongoing care — updates, backups and monitoring run automatically. Your site stays online, current and protected.",
     "Was braucht ihr von mir zum Start?": "What do you need from me to get started?",
-    "Ein kurzes Briefing zu deinem Vorhaben — und Texte, Bilder oder Logo, falls vorhanden. Den Rest klären wir gemeinsam im Erstgespräch. Du musst nicht wissen, wie eine Website technisch funktioniert. Das ist unser Job.": "A short briefing on your project — plus texts, images or a logo if you have them. We'll sort out the rest together in the intro call. You don't need to know how a website works technically. That's our job.",
+    "Eine kurze Mail zu deinem Vorhaben — und Texte, Bilder oder Logo, falls vorhanden. Den Rest klären wir gemeinsam im Erstgespräch. Du musst nicht wissen, wie eine Website technisch funktioniert. Das ist unser Job.": "A short email about your project — plus copy, images or a logo if you have them. We'll sort out the rest together in the intro call. You don't need to know how a website works technically. That's our job.",
     "NRW · Deutschland": "NRW · Germany",
     "Bahn: Bestwig · 8 min": "Rail: Bestwig · 8 min",
     "Flughafen Dortmund (DTM): 80 min": "Dortmund Airport (DTM): 80 min",
@@ -412,7 +417,7 @@
     "Schnelles, sicheres Hosting plus laufende Pflege: Updates, Backups, Monitoring und schneller Support. Deine Seite bleibt erreichbar, aktuell und geschützt — du musst dich um nichts kümmern. Managed Hosting · Updates & Security · Backups · Monitoring & Support.":
       "Fast, secure hosting plus ongoing care: updates, backups, monitoring and quick support. Your site stays available, up to date and protected — you don't have to worry about a thing. Managed Hosting · Updates & Security · Backups · Monitoring & Support.",
     "Projekt starten →": "Start a project →",
-    "Briefing senden →": "Send a brief →",
+    "Design anfragen →": "Request a design →",
     "Stack besprechen →": "Discuss stack →",
     "Reel anfragen →": "Request a reel →",
     "Setup anfragen →": "Request setup →",
@@ -479,8 +484,8 @@
     "Tolunay Usul, Anschrift wie oben.": "Tolunay Usul, address as above.",
     "Tolunay Usul — Kontakt siehe Impressum.": "Tolunay Usul — contact see imprint.",
     "Haftung für Inhalte": "Liability for content",
-    "Als Diensteanbieter sind wir gemäß § 7 Abs. 1 DDG für eigene Inhalte auf diesen Seiten nach den allgemeinen Gesetzen verantwortlich. Nach §§ 8 bis 10 DDG sind wir als Diensteanbieter jedoch nicht verpflichtet, übermittelte oder gespeicherte fremde Informationen zu überwachen oder nach Umständen zu forschen, die auf eine rechtswidrige Tätigkeit hinweisen.":
-      "As a service provider we are responsible for our own content on these pages under the general laws pursuant to § 7 (1) DDG. According to §§ 8 to 10 DDG, however, we as a service provider are not obliged to monitor transmitted or stored third-party information or to investigate circumstances that indicate unlawful activity.",
+    "Für eigene Inhalte auf diesen Seiten sind wir nach den allgemeinen Gesetzen verantwortlich. Eine allgemeine Pflicht, übermittelte oder gespeicherte fremde Informationen zu überwachen, besteht nicht (Art. 8 der Verordnung (EU) 2022/2065, § 7 Abs. 1 DDG).":
+      "We are responsible for our own content on these pages under the general laws. There is no general obligation to monitor transmitted or stored third-party information (Art. 8 of Regulation (EU) 2022/2065, § 7 (1) DDG).",
     "Haftung für Links": "Liability for links",
     "Unser Angebot enthält Links zu externen Websites Dritter, auf deren Inhalte wir keinen Einfluss haben. Deshalb können wir für diese fremden Inhalte auch keine Gewähr übernehmen. Für die Inhalte der verlinkten Seiten ist stets der jeweilige Anbieter oder Betreiber der Seiten verantwortlich.":
       "Our offering contains links to external third-party websites over whose content we have no influence. We can therefore accept no liability for this third-party content. The respective provider or operator of the linked pages is always responsible for their content.",
@@ -572,10 +577,6 @@
     "Meschede · NRW · Deutschland": "Meschede · NRW · Germany",
 
     // ---- attributes (placeholder / aria-label / title / alt) ----
-    "Dein vollständiger Name": "Your full name",
-    "dein@unternehmen.de": "you@company.com",
-    "Optional — Brand / Firma": "Optional — brand / company",
-    "Erzähl uns von deinem Projekt — Ziele, Timeline, Konkurrenz, alles.": "Tell us about your project — goals, timeline, competition, everything.",
     "Axion Studio — Startseite": "Axion Studio — Home",
     "Was wir anbieten": "What we offer",
     "Zurück zum System": "Back to the system",
@@ -692,4 +693,11 @@
   else run();
   // re-translate after the CMS loader injects its content
   document.addEventListener("content:loaded", () => apply(cur));
+  // Zurück aus dem Seitencache: Die Sprache kann inzwischen auf einer anderen Seite
+  // gewechselt haben, hier steht dann noch die alte.
+  window.addEventListener("pageshow", (e) => {
+    if (!e.persisted) return;
+    try { cur = localStorage.getItem(KEY) || "de"; } catch (_) {}
+    apply(cur);
+  });
 })();
