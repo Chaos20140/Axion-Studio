@@ -118,7 +118,7 @@
   // Fester Versions-Stempel statt Date.now(): mit ?ts= war JEDE URL einzigartig
   // → garantierter Cache-Miss (Browser UND Edge) auf jedem Seitenaufruf.
   // Beim CMS-Publish/Commit denselben Stempel bumpen wie bei den Scripts.
-  fetch("content/site.json?v=20261222c")
+  fetch("/content/site.json?v=20261223a")
     .then((r) => (r.ok ? r.json() : Promise.reject(new Error("no content"))))
     .then((data) => {
       const get = (path) => path.split(".").reduce((o, k) => (o == null ? undefined : o[k]), data);
@@ -138,6 +138,10 @@
           el.setAttribute("data-count", String(v).replace(/[^0-9.]/g, ""));
           el.textContent = "0";
         }
+      });
+      document.querySelectorAll("[data-cms-len]").forEach((el) => {
+        const arr = get(el.getAttribute("data-cms-len"));
+        if (Array.isArray(arr)) el.textContent = String(arr.length).padStart(2, "0");
       });
       document.querySelectorAll("[data-cms-list]").forEach((box) => {
         const arr = get(box.getAttribute("data-cms-list"));

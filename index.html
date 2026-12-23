@@ -72,13 +72,16 @@
   <link rel="manifest" href="/site.webmanifest" />
   <link rel="preload" href="assets/fonts/anton-v27-latin.woff2" as="font" type="font/woff2" crossorigin />
   <!-- Hero-Poster mit hoher Prio vorladen → beim ersten Paint steht sofort ein echtes
-       Standbild (= Frame 0 des Hero-Videos, nahtloser Übergang), keine gefühlte Ladeverzögerung. -->
-  <link rel="preload" href="assets/images/hero-poster.jpg?v=20260726i" as="image" fetchpriority="high" />
+       Standbild (= Frame 0 des Hero-Videos, nahtloser Übergang), keine gefühlte Ladeverzögerung.
+       Adresse samt Stempel muss der in --poster / --poster-mobile gleichen, sonst lädt das Bild doppelt. -->
+  <link rel="preload" href="/assets/images/hero-poster.jpg?v=20260726l" as="image" media="(min-width: 901px)" fetchpriority="high" />
+  <link rel="preload" href="/assets/images/hero-poster-mobile.jpg?v=20260726l" as="image" media="(max-width: 900px)" fetchpriority="high" />
   <!-- Scroll-Video-Poster (Frame 0) mit NIEDRIGER Prio vorladen → sobald der
        Hintergrund beim Runterscrollen sichtbar wird, steht sofort ein echtes
        Bild statt Schwarz (das Video decodiert dahinter). Konkurriert nicht mit dem Hero. -->
-  <link rel="preload" href="assets/images/scroll-poster.jpg?v=20260726h" as="image" fetchpriority="low" />
-  <link rel="stylesheet" href="assets/css/style.css?v=20261222c" />
+  <link rel="preload" href="/assets/images/scroll-poster.jpg?v=20260726l" as="image" media="(min-width: 901px)" fetchpriority="low" />
+  <link rel="preload" href="/assets/images/scroll-poster-mobile.jpg?v=20260726l" as="image" media="(max-width: 900px)" fetchpriority="low" />
+  <link rel="stylesheet" href="assets/css/style.css?v=20261223a" />
   <noscript><style>.loader { display: none; }</style></noscript>
 </head>
 <body>
@@ -759,9 +762,9 @@
   <script src="assets/js/vendor/gsap.min.js?v=20260726p"></script>
   <script src="assets/js/vendor/ScrollTrigger.min.js?v=20260726p"></script>
   <script src="assets/js/vendor/lenis.min.js?v=20260726p"></script>
-  <script src="assets/js/main.js?v=20261222c"></script>
-  <script src="assets/js/content.js?v=20261222c"></script>
-  <script src="assets/js/i18n.js?v=20261222c"></script>
+  <script src="assets/js/main.js?v=20261223a"></script>
+  <script src="assets/js/content.js?v=20261223a"></script>
+  <script src="assets/js/i18n.js?v=20261223a"></script>
   <!-- Cloudflare Web Analytics -->
   <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "d8266d7c9e09431c88ea4d6ecccccbe1"}'></script>
   <!-- End Cloudflare Web Analytics -->

@@ -216,8 +216,7 @@
 
   /* ---------- BETREFFZEILE (index #contact, kontakt #mail) ---------- */
   // Jede Zeile ist im HTML schon ein fertiger mailto-Link und funktioniert ohne
-  // dieses Skript. Es führt nur den Balken, übersetzt den Mail-Entwurf und hilft
-  // weiter, wenn auf dem Gerät kein Mailprogramm aufgeht.
+  // dieses Skript. Es führt den Balken, übersetzt Entwürfe und hilft ohne Mailprogramm.
   const subject = $(".subject");
   if (subject) {
     const stage = $(".subject__stage", subject);
@@ -238,8 +237,9 @@
     // von selbst (erstes Bild, Tabulator, Sprung zur Hilfe), ziehen fremde Zeilen unter
     // dem ruhenden Zeiger oder durch die Bildmitte; der Balken bleibt dann stehen.
     // (hover: none) taugt dafür nicht: Firefox meldet das am Touch-PC auch mit Maus.
+    // Mit Tastaturfokus bleibt er auch am Mausrad stehen: Enter öffnet ja diesen Satz.
     let by = "";
-    window.addEventListener("wheel", () => { by = "mouse"; }, { passive: true });
+    window.addEventListener("wheel", () => { if (!$(":focus-visible", stage)) by = "mouse"; }, { passive: true });
     window.addEventListener("touchmove", () => { by = "touch"; }, { passive: true });
     lines.forEach((line, n) => {
       // Ein Finger meldet sich schon beim Aufsetzen, also bei jedem Wisch. Er wählt
@@ -249,6 +249,7 @@
       line.addEventListener("pointermove", (e) => {
         if (e.pointerType === "touch" || !(e.movementX || e.movementY)) return;
         by = "mouse";
+        document.body.classList.remove("on-subject");
         choose(n);
       });
       line.addEventListener("focus", () => { by = ""; choose(n); });
@@ -256,31 +257,38 @@
     });
 
     // Am Handy ist neben dem WhatsApp-Knopf kein Platz: Er weicht, solange „Mail
-    // schreiben“ unter ihm liegt. Manche Samsung-Handys melden hover, daher auch coarse.
-    const phone = window.matchMedia("(hover: none), (pointer: coarse)").matches && window.innerWidth < 1024;
-    if (phone && "IntersectionObserver" in window) {
-      document.body.classList.add("on-subject");
-      new IntersectionObserver((entries) => {
-        document.body.classList.toggle("on-subject", entries.pop().isIntersecting);
-      }, { rootMargin: "-85% 0px 0px 0px" }).observe($(".subject__go", bar));
-    }
+    // schreiben“ unter ihm liegt. Ob es ein Handy ist, entscheidet style.css.
+    let zone;
+    const watch = () => {
+      zone?.disconnect();
+      zone = new IntersectionObserver((entries) => {
+        document.body.classList.toggle("on-subject", by !== "mouse" && entries.pop().isIntersecting);
+      }, { rootMargin: `${90 - window.innerHeight}px 0px 0px` });
+      zone.observe($(".subject__go", bar));
+    };
+    document.body.classList.add("on-subject");
+    watch();
+    window.addEventListener("resize", watch);
 
     // Mit eigenen Buchstabenabständen (WCAG 1.4.12) passt "Betreff:" nicht mehr vor den Satz.
     const key = $(".subject__key", bar);
     const fit = () => stage.classList.toggle("is-spaced", key.offsetWidth > 3.4 * parseFloat(getComputedStyle(key).fontSize));
     document.fonts.ready.then(() => new ResizeObserver(() => requestAnimationFrame(fit)).observe(key));
 
-    if (!reduce && "IntersectionObserver" in window) {
+    if (!reduce) {
       // Auf kontakt.html steht is-intro schon im HTML: Dort ist der Balken im
-      // ersten Bild und tritt ohne Skript auf. Sonst wartet er, bis man da ist.
+      // ersten Bild und tritt ohne Skript auf. Sonst wartet er auf die erste Zeile, die
+      // ganz zu sehen ist. Nach dem Neuladen ist das nicht immer Zeile 1.
       if (!stage.classList.contains("is-intro")) {
         stage.classList.add("is-waiting");
         lines[0].classList.remove("is-on");
-        new IntersectionObserver((entries, io) => {
-          if (!entries.some((e) => e.isIntersecting)) return;
-          io.disconnect();
-          if (stage.classList.contains("is-waiting")) choose(0, true);
-        }, { threshold: 0.6 }).observe(lines[0]);
+        const start = new IntersectionObserver((entries) => {
+          const first = entries.find((e) => e.isIntersecting);
+          if (!first) return;
+          start.disconnect();
+          if (stage.classList.contains("is-waiting")) choose(lines.indexOf(first.target), true);
+        }, { threshold: 0.9, rootMargin: "-80px 0px 0px 0px" });
+        lines.forEach((l) => start.observe(l));
       }
       // Ein Finger kann nicht zeigen: Beim Wischen gilt die Zeile in der Bildmitte.
       const mid = new IntersectionObserver((entries) => {
@@ -301,7 +309,7 @@
     const drafts = $$('.subject a[href^="mailto:"], .nav__cta[href^="mailto:"]');
     const home = drafts[0].getAttribute("href").slice(7).split("?")[0];
     const syncDrafts = () => {
-      if (!/^[^\s@?&]+@[^\s@?&]+$/.test(mail.textContent.trim())) mail.textContent = home;
+      if (!/^[\w.+-]+@([\w-]+\.)+[a-z]{2,}$/i.test(mail.textContent.trim())) mail.textContent = home;
       const body = encodeURIComponent((DRAFT[document.documentElement.lang] || DRAFT.de).join("\r\n"));
       drafts.forEach((a) => {
         const text = $(".subject__text", a);

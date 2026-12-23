@@ -619,10 +619,14 @@ button { font: inherit; cursor: pointer; background: none; border: 0; color: inh
 
 @media (max-width: 900px) {
   .nav__links { display: none; }
-  .nav__cta { display: none; }
   .nav__burger { display: block; justify-self: end; }
   /* logo gets the 1fr; the language toggle + burger stick to the right */
   .nav { grid-template-columns: 1fr auto auto; }
+}
+
+/* Bis hierhin reicht der Platz nicht fuer Links, Knopf und Sprachumschalter. "Kontakt" steht im Menue. */
+@media (max-width: 1080px) {
+  .nav__cta { display: none; }
 }
 
 /* ---- Language toggle (DE / EN) ---- */
@@ -2078,7 +2082,7 @@ body.nav-open { overflow: hidden; }
 .subject__lead strong { color: var(--ink); }
 
 .subject__stage {
-  --fs: min(4.65vw, 104px);   /* so passt der laengste Satz samt "Betreff:" neben die Aktion */
+  --fs: min(4.65vw, 5.35vw - 7px, 104px);   /* so passt der laengste Satz samt "Betreff:" neben die Aktion */
   --row: calc(var(--fs) * 1.28);
   --cut: calc(var(--fs) * 0.34);
   position: relative;
@@ -2086,7 +2090,7 @@ body.nav-open { overflow: hidden; }
      vergrößern. Tut er es doch (große Systemschrift), wachsen die Zeilen mit. */
   -webkit-text-size-adjust: 100%; text-size-adjust: 100%;
 }
-.page .subject__stage { --fs: min(4.65vw, 68px); }
+.page .subject__stage { --fs: min(4.65vw, 5.35vw - 7px, 68px); }
 
 .subject__bar {
   position: absolute; inset: 0 0 auto; height: 20%;   /* eine von fünf gleich hohen Zeilen */
@@ -2224,9 +2228,6 @@ body.nav-open { overflow: hidden; }
   .subject__head, .subject__foot { grid-template-columns: 1fr; }
   .subject__side { padding-right: 0; }
 }
-@media (max-width: 1023px) {
-  .subject__go { padding-right: calc(50vw - 50%); }   /* kein Platz: main.js blendet den Knopf aus */
-}
 /* Handy: Jeder Satz bricht in genau zwei Zeilen. "Betreff:" steht darüber, wo
    sonst die Leistung steht, die Aktion sitzt in der Ecke des Balkens. */
 @media (max-width: 680px) {
@@ -2238,7 +2239,8 @@ body.nav-open { overflow: hidden; }
   .subject__text { line-height: 1.03; white-space: normal; }
   .subject__text > span { display: block; }
   .subject__key { inset-block: 11px auto; margin-block: 0; font-size: 27px; }
-  .subject__go { bottom: auto; height: 38px; font-size: 17px; }
+  /* Kein Platz neben dem WhatsApp-Knopf: Er weicht, siehe .on-subject */
+  .subject__go { bottom: auto; height: 38px; padding-right: calc(50vw - 50%); font-size: 17px; }
   .subject__tag { position: absolute; left: 0; top: 20px; }
   .subject__copy { padding: 0 34px; }
   .subject__side a { padding: 10px 0; }
@@ -2246,8 +2248,8 @@ body.nav-open { overflow: hidden; }
 /* Mit eigenen Buchstabenabständen (WCAG 1.4.12) setzt main.js .is-spaced: mehr Platz
    für "Betreff:", dafür kleinere Sätze. Sonst läge eins über dem anderen. */
 @media (min-width: 681px) {
-  .subject__stage.is-spaced { --fs: min(3.6vw, 77px); --shove: 4.6em; }
-  .page .subject__stage.is-spaced { --fs: min(3.6vw, 50px); }
+  .subject__stage.is-spaced { --fs: min(3.45vw, 3.9vw - 5px, 74px); --shove: 5.4em; }
+  .page .subject__stage.is-spaced { --fs: min(3.45vw, 3.9vw - 5px, 48px); }
 }
 @media (max-width: 680px) {
   .is-spaced .subject__go { font-size: min(17px, 4.4vw); }
@@ -3565,6 +3567,7 @@ p { text-wrap: pretty; }
 .wa-fab::after {
   content: ""; position: absolute; inset: 0; border-radius: 50%;
   background: #25d366; z-index: -1;
+  pointer-events: none;   /* sonst faengt der wachsende Ring Klicks neben dem Knopf ab */
   animation: waPulse 2.4s var(--ease-out) infinite;
 }
 @keyframes waPulse {
@@ -3577,7 +3580,12 @@ p { text-wrap: pretty; }
   .wa-fab::after { animation: none; opacity: 0; }
 }
 .wa-fab:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
-body.nav-open .wa-fab, body.on-subject .wa-fab { opacity: 0; visibility: hidden; pointer-events: none; transform: translateY(120%); }
+body.nav-open .wa-fab { opacity: 0; visibility: hidden; pointer-events: none; transform: translateY(120%); }
+/* Am Handy weicht er auch, solange "Mail schreiben" unter ihm liegt (main.js, BETREFFZEILE).
+   Manche Samsung-Handys melden hover, daher auch coarse. */
+@media (max-width: 680px) and (hover: none), (max-width: 680px) and (pointer: coarse) {
+  body.on-subject .wa-fab { opacity: 0; visibility: hidden; pointer-events: none; transform: translateY(120%); }
+}
 @media (max-width: 600px) {
   .wa-fab { right: 16px; bottom: 16px; width: 52px; height: 52px; }
 }

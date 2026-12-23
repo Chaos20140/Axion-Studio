@@ -516,10 +516,6 @@
     "Schriftarten von Google Fonts": "Google Fonts",
     "Diese Website lädt Schriftarten von Google Fonts. Beim Aufruf einer Seite werden die benötigten Schriftarten geladen. Hierzu muss dein Browser eine Verbindung zu Servern von Google LLC herstellen, wodurch deine IP-Adresse an Google übertragen wird. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an einer einheitlichen Darstellung des Studio-Auftritts).":
       "This website loads fonts from Google Fonts. When a page is opened, the required fonts are loaded. For this, your browser has to connect to servers of Google LLC, whereby your IP address is transmitted to Google. The legal basis is Art. 6 (1) (f) GDPR (legitimate interest in a consistent presentation of the studio's appearance).",
-    "Diese Website setzt aktuell": "This website currently sets",
-    "keine": "no",
-    "Tracking- oder Marketing-Cookies ein. Technisch notwendige Cookies können in Einzelfällen verwendet werden, um die Funktionalität zu gewährleisten.":
-      "tracking or marketing cookies. Technically necessary cookies may be used in individual cases to ensure functionality.",
     "Speicherdauer": "Storage period",
     "Personenbezogene Daten werden für die Dauer der Speicherung bis zur Erfüllung der Zweckbestimmung oder gesetzlicher Aufbewahrungsfristen gespeichert.":
       "Personal data is stored for the duration of storage until the purpose is fulfilled or until statutory retention periods expire.",
@@ -580,7 +576,20 @@
     "Axion Studio — Startseite": "Axion Studio — Home",
     "Was wir anbieten": "What we offer",
     "Zurück zum System": "Back to the system",
-    "Info schliessen": "Close info",
+    "Info schließen": "Close info",
+    "Häufige Fragen": "Frequently asked questions",
+    "Direkt über WhatsApp Kontakt aufnehmen": "Contact us directly on WhatsApp",
+
+    // ---- 404 ----
+    "FEHLER · 404": "ERROR · 404",
+    "Spur": "Off",
+    "verlassen.": "track.",
+    "Diese Seite gibt's nicht — toter Link, alte URL oder ein Tippfehler. Zurück auf die":
+      "This page doesn't exist — a dead link, an old URL or a typo. Back to the",
+    "Strecke": "track",
+    "Zur Startseite": "Back to home",
+    "ODER KONTAKT AUFNEHMEN →": "OR GET IN TOUCH →",
+
     "Heranzoomen": "Zoom in",
     "Herauszoomen": "Zoom out",
     "Tolunay Usul — Gründer von Axion Studio": "Tolunay Usul — founder of Axion Studio",
