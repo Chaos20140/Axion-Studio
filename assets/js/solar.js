@@ -2,7 +2,7 @@
    Axion Studio — SOLAR OFFER EXPLORER
    The "Was wir anbieten" (Services) section IS an interactive
    solar system: the sun is the studio standard, each planet is
-   one of the four disciplines we offer. Click a planet → the
+   one of the six disciplines we offer. Click a planet → the
    camera tracks it, a JARVIS-style HUD opens and a leader line
    snaps from the planet to the panel.
 
@@ -64,13 +64,13 @@ import * as THREE from "./vendor/three.module.js";
   const refreshPanelRect = () => { if (panel) panelRect = panel.getBoundingClientRect(); };
 
   /* ---------- CONTENT: the system IS our offering ----------
-     Four planets = the four disciplines. The sun = the studio
+     Six planets = the six disciplines. The sun = the studio
      standard that ties them together.
      type: 0 rocky · 1 gas-bands · 2 swirl  (shader surface)  */
   const SUN_CFG = {
     id: "core", label: "AXION STANDARD", kicker: "00 — STANDARD",
     title: "Ein Standard", cls: "KERN", dist: "0.0",
-    text: "Vier Disziplinen, ein kompromissloser Standard. Jede Welt hier draußen ist ein Weg dorthin — Web Design, Development, Motion & 3D, Hosting & Wartung. Wähl einen Planeten.",
+    text: "Sechs Disziplinen, ein kompromissloser Standard. Jede Welt hier draußen ist ein Weg dorthin. Wähl einen Planeten.",
     href: "kontakt.html", cta: "Projekt starten →",
   };
   // Calm cosmic palette: cool/neutral planets so the scene isn't an
@@ -79,24 +79,34 @@ import * as THREE from "./vendor/three.module.js";
   const PLANET_CFG = [
     { id: "design", label: "WEB DESIGN", kicker: "01 — CORE", title: "Web Design",
       cls: "CORE", dist: "01",
-      text: "Konzept, Art Direction, UX/UI. Wir gestalten Interfaces, die deine Besucher führen und deine Marke unverwechselbar machen — klar, präzise, durchdacht. Art Direction · UX & UI · Design Systems · Prototyping.",
+      text: "Konzept, UX/UI und sauberer Code. Wir bauen Websites, die deine Besucher führen, deine Marke unverwechselbar machen und in unter 2 Sekunden laden. Websites & Landingpages · UX & UI · Design Systems · SEO & GEO.",
       href: "kontakt.html", cta: "Design anfragen →",
-      radius: 0.50, orbit: 2.8, speed: 0.13, angle0: 0.6, tone: 0x2c3a4a, accent: 0x8fb3d6, type: 0 },
-    { id: "dev", label: "DEVELOPMENT", kicker: "02 — BUILD", title: "Development",
+      radius: 0.42, orbit: 2.4, speed: 0.13, angle0: 0.6, tone: 0x2c3a4a, accent: 0x8fb3d6, type: 0 },
+    { id: "dev", label: "APPS & SOFTWARE", kicker: "02 — BUILD", title: "Apps & Software",
       cls: "BUILD", dist: "02",
-      text: "Sauberer, performanter Frontend-Code. React, Next, WebGL, Headless CMS — wir wählen die Technik, die deine Seite zuverlässig unter 2 Sekunden lädt. Next.js · Headless CMS · E-Commerce · API Integrations.",
-      href: "kontakt.html", cta: "Stack besprechen →",
-      radius: 0.46, orbit: 4.0, speed: 0.10, angle0: 2.4, tone: 0x213339, accent: 0x6fc4cf, type: 2 },
-    { id: "motion", label: "MOTION & 3D", kicker: "03 — MOTION", title: "Motion & 3D",
-      cls: "MOTION", dist: "03",
-      text: "GSAP, Three.js, WebGL-Shader. Bewegung, die deine Marke nicht dekoriert, sondern transportiert. Scroll Storytelling · WebGL Scenes · Microinteractions · Reels & Showcases.",
+      text: "Apps für iPhone und Android, Web-Apps und Programme, die genau zu den Abläufen in deinem Betrieb passen. Frontend, Backend und Schnittstellen aus einer Hand. iPhone & Android · Web-Apps · Firmenprogramme · API Integrations.",
+      href: "kontakt.html", cta: "App anfragen →",
+      radius: 0.38, orbit: 3.2, speed: 0.11, angle0: 2.6, tone: 0x213339, accent: 0x6fc4cf, type: 2 },
+    { id: "shop", label: "ONLINE-SHOPS", kicker: "03 — COMMERCE", title: "Online-Shops",
+      cls: "COMMERCE", dist: "03",
+      text: "Shops auf Shopify oder mit Stripe, gestaltet für deine Marke statt aus der Vorlage. Vom Produktbild bis zur Bezahlung, auch am Handy. Shopify · Stripe · Produktseiten · Checkout.",
+      href: "kontakt.html", cta: "Shop anfragen →",
+      radius: 0.36, orbit: 4.0, speed: 0.095, angle0: 5.1, tone: 0x2b3a2c, accent: 0xa4cc8f, type: 0 },
+    { id: "modell", label: "3D-MODELLE", kicker: "04 — 3D", title: "3D-Modelle",
+      cls: "3D", dist: "04",
+      text: "Dein Bauprojekt in 3D, bevor der erste Stein liegt. Wir bauen das Modell und setzen es drehbar in deine Website. Architektur & Bau · Produktmodelle · Drehbar im Browser · Einbau in deine Website.",
+      href: "#modell", cta: "Haus selbst drehen →",
+      radius: 0.38, orbit: 4.8, speed: 0.08, angle0: 4.45, tone: 0x3d3733, accent: 0xe6d3bd, type: 0 },
+    { id: "motion", label: "MOTION & GRAFIK", kicker: "05 — MOTION", title: "Motion & Grafik",
+      cls: "MOTION", dist: "05",
+      text: "Grafiken, Animationen und Clips für Website und Social Media. Bewegung, die deine Marke nicht dekoriert, sondern transportiert. Scroll Storytelling · WebGL Scenes · Grafik & Animation · Reels & Showcases.",
       href: "kontakt.html", cta: "Reel anfragen →",
-      radius: 0.40, orbit: 5.2, speed: 0.08, angle0: 4.4, tone: 0x322f44, accent: 0xb3a6d8, type: 1 },
-    { id: "brand", label: "HOSTING & WARTUNG", kicker: "04 — HOSTING", title: "Hosting & Wartung",
-      cls: "HOSTING", dist: "04",
-      text: "Schnelles, sicheres Hosting plus laufende Pflege: Updates, Backups, Monitoring und schneller Support. Deine Seite bleibt erreichbar, aktuell und geschützt — du musst dich um nichts kümmern. Managed Hosting · Updates & Security · Backups · Monitoring & Support.",
+      radius: 0.36, orbit: 5.6, speed: 0.07, angle0: 1.15, tone: 0x322f44, accent: 0xb3a6d8, type: 1 },
+    { id: "brand", label: "HOSTING & WARTUNG", kicker: "06 — HOSTING", title: "Hosting & Wartung",
+      cls: "HOSTING", dist: "06",
+      text: "Schnelles, sicheres Hosting plus laufende Pflege. Updates, Backups und Monitoring laufen automatisch — deine Seite bleibt erreichbar, aktuell und geschützt. Managed Hosting · Updates & Security · Backups · Monitoring & Support.",
       href: "kontakt.html", cta: "Setup anfragen →",
-      radius: 0.44, orbit: 6.4, speed: 0.062, angle0: 1.5, tone: 0x35302c, accent: 0xd9c9a0, type: 1, ring: true },
+      radius: 0.38, orbit: 6.4, speed: 0.06, angle0: 2.0, tone: 0x35302c, accent: 0xd9c9a0, type: 1, ring: true },
   ];
 
   /* ---------- RENDERER ---------- */
@@ -510,7 +520,6 @@ import * as THREE from "./vendor/three.module.js";
   const pickables = [sunMesh, ...planets.map(p => p.mesh)];
   let hovered = null;
   let selected = null;
-  const HINT_DEFAULT = hintText ? hintText.textContent : "";
 
   const INTERACTIVE_SEL =
     "a, button, input, textarea, select, label, nav, .nav, .mobile-nav, " +
@@ -719,9 +728,9 @@ import * as THREE from "./vendor/three.module.js";
     if (newHover !== hovered) {
       hovered = newHover;
       if (hintText) {
-        hintText.textContent = hovered
-          ? `${hovered.userData.cfg.label} — KLICKEN`
-          : HINT_DEFAULT;
+        // zwei Textknoten, damit i18n.js den Namen und die Aufforderung einzeln findet
+        hintText.replaceChildren(...(hovered ? [hovered.userData.cfg.label, " — KLICKEN"] : ["SYSTEM ONLINE — DISZIPLIN WÄHLEN"]));
+        if (document.documentElement.lang === "en") document.dispatchEvent(new Event("content:loaded"));
       }
       if (canvas) canvas.style.cursor = hovered ? "pointer" : "grab";
     }
@@ -754,5 +763,16 @@ import * as THREE from "./vendor/three.module.js";
     updateLink();
     renderer.render(scene, camera);
   };
-  requestAnimationFrame(render);
+  // Shader im Hintergrund übersetzen, sonst steht die Seite beim ersten Bild still.
+  // Selten meldet Edge nie, dass es fertig ist: Geht 4 s lang nichts voran, trotzdem zeichnen
+  renderer.compile(scene, camera);
+  let left = -1, since = 0;
+  const start = () => {
+    const n = renderer.info.programs.filter((p) => !p.isReady()).length;
+    if (n !== left) { left = n; since = performance.now(); }
+    if (n && performance.now() - since < 4000) { setTimeout(start, 30); return; }
+    if (hint) hint.hidden = false;
+    requestAnimationFrame(render);
+  };
+  start();
 })();

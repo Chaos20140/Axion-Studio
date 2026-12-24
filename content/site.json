@@ -90,12 +90,13 @@
       "name": "Tolunay Usul",
       "role": "Gründer · Web Design & Entwicklung",
       "photo": "assets/images/tolunay-web.webp",
-      "bio": "Hi, ich bin Tolunay — Gründer von Axion Studio und studierter Elektrotechniker. Technik hat mich schon immer fasziniert: Ich wollte nie nur wissen, dass etwas funktioniert, sondern warum.\n\nAus dieser Begeisterung ist Axion Studio entstanden — ein Studio, das moderne Webauftritte mit technischem Anspruch und einem Auge fürs Detail baut. Webdesign und Entwicklung waren für mich lange mehr als ein Hobby, bevor daraus ein Studio wurde.\n\nBei mir bekommst du keinen anonymen Dienstleister, sondern einen festen Ansprechpartner, der dein Projekt persönlich begleitet — von der ersten Idee bis zum Launch. Qualität ist mir dabei genauso wichtig wie dir.",
+      "bio": "Hi, ich bin Tolunay — Gründer von Axion Studio und studierter Elektrotechniker. Technik hat mich schon immer fasziniert: Ich wollte nie nur wissen, dass etwas funktioniert, sondern warum.\n\nAus dieser Begeisterung ist Axion Studio entstanden — ein Studio, das Websites, Apps und Software mit technischem Anspruch und einem Auge fürs Detail baut. Webdesign und Entwicklung waren für mich lange mehr als ein Hobby, bevor daraus ein Studio wurde.\n\nBei mir bekommst du keinen anonymen Dienstleister, sondern einen festen Ansprechpartner, der dein Projekt persönlich begleitet — von der ersten Idee bis zum Launch. Qualität ist mir dabei genauso wichtig wie dir.",
       "skills": [
         "Art Direction",
         "UX / UI",
         "Frontend",
-        "Motion"
+        "Apps & Software",
+        "3D & Motion"
       ]
     }
   ],
@@ -115,7 +116,7 @@
   ],
   "start": {
     "hero": {
-      "lead": "Wir gestalten und entwickeln Websites für Marken, die sichtbar werden wollen — strategisch durchdacht, technisch sauber, spürbar schnell. Keine Vorlagen von der Stange.",
+      "lead": "Wir gestalten und entwickeln Websites, Apps und Online-Shops für Marken, die sichtbar werden wollen — strategisch durchdacht, technisch sauber, spürbar schnell. Keine Vorlagen von der Stange.",
       "leadAccent": "Sondern Maßarbeit.",
       "cta": "START THE ENGINE"
     },
@@ -137,31 +138,51 @@
     "services": [
       {
         "title": "Web Design",
-        "desc": "Konzept, Art Direction, UX/UI. Wir gestalten Interfaces, die deine Besucher führen und deine Marke unverwechselbar machen — klar, präzise, durchdacht.",
+        "desc": "Konzept, UX/UI und sauberer Code. Wir bauen Websites, die deine Besucher führen, deine Marke unverwechselbar machen und in unter 2 Sekunden laden.",
         "items": [
-          "Art Direction",
+          "Websites & Landingpages",
           "UX & UI",
           "Design Systems",
-          "Prototyping"
+          "SEO & GEO"
         ]
       },
       {
-        "title": "Development",
-        "desc": "Sauberer, performanter Frontend-Code. React, Next, WebGL, Headless CMS — wir wählen die Technik, die deine Seite zuverlässig unter 2 Sekunden lädt.",
+        "title": "Apps & Software",
+        "desc": "Apps für iPhone und Android, Web-Apps und Programme, die genau zu den Abläufen in deinem Betrieb passen. Frontend, Backend und Schnittstellen aus einer Hand.",
         "items": [
-          "Next.js / Astro",
-          "Headless CMS",
-          "E-Commerce",
+          "iPhone & Android",
+          "Web-Apps",
+          "Firmenprogramme",
           "API Integrations"
         ]
       },
       {
-        "title": "Motion & 3D",
-        "desc": "GSAP, Three.js, WebGL Shader. Bewegung, die deine Marke nicht dekoriert, sondern transportiert.",
+        "title": "Online-Shops",
+        "desc": "Shops auf Shopify oder mit Stripe, gestaltet für deine Marke statt aus der Vorlage. Vom Produktbild bis zur Bezahlung, auch am Handy.",
+        "items": [
+          "Shopify",
+          "Stripe",
+          "Produktseiten",
+          "Checkout"
+        ]
+      },
+      {
+        "title": "3D-Modelle",
+        "desc": "Dein Bauprojekt in 3D, bevor der erste Stein liegt. Wir bauen das Modell und setzen es drehbar in deine Website.",
+        "items": [
+          "Architektur & Bau",
+          "Produktmodelle",
+          "Drehbar im Browser",
+          "Einbau in deine Website"
+        ]
+      },
+      {
+        "title": "Motion & Grafik",
+        "desc": "Grafiken, Animationen und Clips für Website und Social Media. Bewegung, die deine Marke nicht dekoriert, sondern transportiert.",
         "items": [
           "Scroll Storytelling",
           "WebGL Scenes",
-          "Microinteractions",
+          "Grafik & Animation",
           "Reels & Showcases"
         ]
       },

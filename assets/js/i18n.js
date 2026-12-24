@@ -30,15 +30,15 @@
     "Zum Inhalt springen": "Skip to content",
 
     // ---- hero ----
-    "Wir gestalten und entwickeln Websites für Marken, die sichtbar werden wollen — strategisch durchdacht, technisch sauber, spürbar schnell. Keine Vorlagen von der Stange.":
-      "We design and build websites for brands that want to be seen — strategically considered, technically clean, noticeably fast. No off-the-shelf templates.",
+    "Wir gestalten und entwickeln Websites, Apps und Online-Shops für Marken, die sichtbar werden wollen — strategisch durchdacht, technisch sauber, spürbar schnell. Keine Vorlagen von der Stange.":
+      "We design and build websites, apps and online shops for brands that want to be seen — strategically considered, technically clean, noticeably fast. No off-the-shelf templates.",
     "Sondern Maßarbeit.": "Just bespoke work.",
     "— MESCHEDE / WELTWEIT": "— MESCHEDE / WORLDWIDE",
     "SCROLLEN ↓": "SCROLL ↓",
 
     // ---- manifesto ----
     "DAS CREDO": "THE CREED",
-    "Wir bauen Websites,": "We build websites",
+    "Websites und Apps,": "Websites and apps",
     "die": "that",
     "wirken": "work",
     "Messbar. Schnell. Verlässlich.": "Measurable. Fast. Reliable.",
@@ -50,21 +50,33 @@
     // ---- services (home) ----
     "WAS WIR BAUEN": "WHAT WE BUILD",
     "— WAS WIR BAUEN": "— WHAT WE BUILD",
-    "Vier Disziplinen.": "Four disciplines.",
+    "Sechs Disziplinen.": "Six disciplines.",
     "Ein": "One",
     "kompromissloser Standard.": "uncompromising standard.",
-    "Konzept, Art Direction, UX/UI. Wir gestalten Interfaces, die deine Besucher führen und deine Marke unverwechselbar machen — klar, präzise, durchdacht.":
-      "Concept, art direction, UX/UI. We craft interfaces that guide your visitors and make your brand unmistakable — clear, precise, considered.",
-    "Sauberer, performanter Frontend-Code. React, Next, WebGL, Headless CMS — wir wählen die Technik, die deine Seite zuverlässig unter 2 Sekunden lädt.":
-      "Clean, performant frontend code. React, Next, WebGL, headless CMS — we pick the tech that reliably loads your site in under 2 seconds.",
+    "Konzept, UX/UI und sauberer Code. Wir bauen Websites, die deine Besucher führen, deine Marke unverwechselbar machen und in unter 2 Sekunden laden.": "Concept, UX/UI and clean code. We build websites that guide your visitors, make your brand unmistakable and load in under 2 seconds.",
+    "Websites & Landingpages": "Websites & landing pages",
+    "Apps & Software": "Apps & Software",
+    "Apps für iPhone und Android, Web-Apps und Programme, die genau zu den Abläufen in deinem Betrieb passen. Frontend, Backend und Schnittstellen aus einer Hand.": "Apps for iPhone and Android, web apps and programs that fit exactly how your business runs. Front end, back end and integrations from a single source.",
+    "Firmenprogramme": "Custom business software",
+    "Online-Shops": "Online Shops",
+    "Shops auf Shopify oder mit Stripe, gestaltet für deine Marke statt aus der Vorlage. Vom Produktbild bis zur Bezahlung, auch am Handy.": "Shops on Shopify or with Stripe, designed for your brand instead of taken from a template. From product photo to payment, on phones too.",
+    "Produktseiten": "Product pages",
+    "3D-Modelle": "3D Models",
+    "Dein Bauprojekt in 3D, bevor der erste Stein liegt. Wir bauen das Modell und setzen es drehbar in deine Website.": "Your building project in 3D before the first brick is laid. We build the model and place it in your website, ready to rotate.",
+    "Architektur & Bau": "Architecture & construction",
+    "Produktmodelle": "Product models",
+    "Drehbar im Browser": "Rotates in the browser",
+    "Einbau in deine Website": "Built into your website",
+    "Motion & Grafik": "Motion & Graphics",
+    "Grafik & Animation": "Graphics & animation",
+    "Haus selbst drehen →": "Rotate the house yourself →",
+    "ONLINE-SHOPS": "ONLINE SHOPS",
+    "3D-MODELLE": "3D MODELS",
     "Hosting & Wartung": "Hosting & Maintenance",
     "Schnelles, sicheres Hosting plus laufende Pflege. Updates, Backups und Monitoring laufen automatisch — deine Seite bleibt erreichbar, aktuell und geschützt.":
       "Fast, secure hosting plus ongoing care. Updates, backups and monitoring run automatically — your site stays available, up to date and protected.",
-    "GSAP, Three.js, WebGL Shader. Bewegung, die deine Marke nicht dekoriert, sondern transportiert.":
-      "GSAP, Three.js, WebGL shaders. Motion that doesn't decorate your brand but carries it.",
-    "GSAP, Three.js, WebGL Shader. Bewegung, die deine Marke nicht dekoriert, sondern":
-      "GSAP, Three.js, WebGL shaders. Motion that doesn't decorate your brand but",
-    "transportiert": "carries it",
+    "Grafiken, Animationen und Clips für Website und Social Media. Bewegung, die deine Marke nicht dekoriert, sondern transportiert.":
+      "Graphics, animations and clips for website and social media. Motion that doesn't decorate your brand but carries it.",
     "Was wir anbieten →": "What we offer →",
 
     // ---- engineering ----
@@ -125,12 +137,15 @@
     "Mail schreiben:": "Write an email:",
     "Wir brauchen": "We need",
     "eine Website.": "a website.",
-    "Die alte Seite": "The old site",
-    "muss weg.": "has to go.",
+    "eine App.": "an app.",
     "Ein Shop": "It's time to",
     "muss her.": "sell online.",
-    "Wir wollen": "We want to",
-    "auffallen.": "stand out.",
+    "Excel reicht": "We've outgrown",
+    "nicht mehr.": "Excel.",
+    "Das muss man": "This belongs",
+    "in 3D sehen.": "in 3D.",
+    "Online-Shop": "Online shop",
+    "Firmenprogramm": "Business software",
     "Die Seite": "Our site",
     "braucht Pflege.": "needs upkeep.",
     "Geht nichts auf oder das Falsche? Kopier die Adresse und schreib uns aus deinem Postfach.":
@@ -159,7 +174,7 @@
     // ---- page heroes (subpages) ----
     "Über": "About",
     "Uns.": "Us.",
-    "Axion Studio ist ein unabhängiges Web-Design-Studio aus Meschede.\n        Wir bauen Websites, die": "Axion Studio is an independent web design studio from Meschede.\n        We build websites that",
+    "Axion Studio ist ein unabhängiges Digitalstudio aus Meschede. Wir bauen Websites, Apps und 3D-Modelle, die": "Axion Studio is an independent digital studio from Meschede. We build websites, apps and 3D models that",
     "— gestalterisch eigenständig,\n        performance-getrieben und sorgfältig umgesetzt.": "— design-led, performance-driven and carefully built.",
     "Das": "The",
     "Team.": "Team.",
@@ -182,6 +197,7 @@
     "Gegründet": "Founded",
     "Inhaber": "Owner",
     "Disziplinen": "Disciplines",
+    "Web Design · Apps & Software · Online-Shops · 3D-Modelle · Motion & Grafik · Hosting": "Web Design · Apps & Software · Online Shops · 3D Models · Motion & Graphics · Hosting",
     "Sprachen": "Languages",
     "Deutsch · Englisch": "German · English",
     "Wir designen": "We design",
@@ -237,7 +253,7 @@
     "Eigenverantwortung statt Hierarchie": "Ownership over hierarchy",
     "Klein.": "Small.",
     "Aber wirkungsvoll.": "But effective.",
-    "Wir sind bewusst klein gehalten. Keine Account-Manager, keine Zwischeninstanzen:\n            Wenn du mit uns sprichst, sprichst du direkt mit der Person, die deine Website\n            auch baut.": "We're deliberately kept small. No account managers, no middle layers:\n            when you talk to us, you talk directly to the person who also builds your website.",
+    "Wir sind bewusst klein gehalten. Keine Account-Manager, keine Zwischeninstanzen:\n            Wenn du mit uns sprichst, sprichst du direkt mit der Person, die dein Projekt auch baut.": "We're deliberately kept small. No account managers, no middle layers:\n            when you talk to us, you talk directly to the person who also builds your project.",
     "Vom Schatten ins Licht": "From shadow into light",
     "Wir machen aus": "We turn",
     "Unscheinbar": "Unremarkable",
@@ -279,17 +295,45 @@
     "Jede Welt ist eine Disziplin — Planet wählen.": "Each world is a discipline — pick a planet.",
     "Disziplin": "Discipline",
     "Was drinsteckt": "What's inside",
-    "Sechs Leistungen.": "Six services.",
+    "Zehn Leistungen.": "Ten services.",
     "Ein ganzes Arsenal.": "A whole arsenal.",
     "Jede Welt da oben ist nur die Spitze. Darunter liegt das volle Werkzeug — du wählst, was dein Projekt nach vorne bringt.": "Every world up there is just the tip. Below sits the full toolkit — you pick what moves your project forward.",
     "Landingpages": "Landing pages",
     "Conversion-getriebene Seiten, die in Sekunden überzeugen — Art Direction inklusive.": "Conversion-driven pages that convince in seconds — art direction included.",
     "Skalierbare Komponenten-Bibliotheken in Figma und Code — ein Look, jede Seite.": "Scalable component libraries in Figma and code — one look, every page.",
     "Web-Apps": "Web apps",
-    "Next.js- und React-Anwendungen mit Headless-Backend, sauber und wartbar.": "Next.js and React apps with a headless backend, clean and maintainable.",
     "Shopify- und Stripe-Stores, die verkaufen statt zu laden.": "Shopify and Stripe stores that sell instead of stall.",
-    "WebGL-Szenen": "WebGL scenes",
-    "Three.js-Welten, Shader und Scroll-Storytelling — wie das System hier oben.": "Three.js worlds, shaders and scroll storytelling — like the system up here.",
+    "Schnell, sauber aufgebaut, klar beschrieben. Damit Google und KI-Assistenten verstehen, was du anbietest.": "Fast, cleanly built, clearly described. So Google and AI assistants understand what you offer.",
+    "Apps fürs Handy, von der ersten Skizze bis in den App Store und zu Google Play.": "Apps for your phone, from the first sketch to the App Store and Google Play.",
+    "Kundenportale, Buchungen, Konfiguratoren: Anwendungen, die im Browser laufen. Frontend und Backend aus einer Hand.": "Customer portals, bookings, configurators: applications that run in the browser. Front end and back end from a single source.",
+    "Programme, die sich deinem Betrieb anpassen, nicht umgekehrt. Für alles, was heute noch über Zettel und Excel läuft.": "Programs that adapt to your business, not the other way round. For everything that still runs on paper notes and Excel.",
+    "Bauprojekte in 3D": "Buildings in 3D",
+    "Häuser, Hallen und Produkte als 3D-Modell, drehbar in deiner Website. Eins steht gleich hier drunter.": "Houses, warehouses and products as 3D models you can rotate in your website. There's one right below.",
+    "MOTION & GRAFIK": "MOTION & GRAPHICS",
+    "Grafik & Motion": "Graphics & motion",
+    "Grafiken, Animationen und WebGL-Szenen — wie das Sonnensystem hier oben.": "Graphics, animations and WebGL scenes — like the solar system up here.",
+    "Für Architektur und Bau": "For building projects",
+    "Steht noch nicht.": "Not built yet.",
+    "Dreht sich schon.": "Already turning.",
+    "Wir bauen dein Bauprojekt als 3D-Modell und setzen es direkt in deine Website. Deine Kunden drehen es, schauen in jedes Geschoss und sehen, wie das Licht fällt. Im Browser, ohne App.": "We turn your building project into a 3D model and place it right in your website. Your customers turn it, look into every floor and see how the light falls. In the browser, no app.",
+    "3D-Modell eines modernen Einfamilienhauses mit Flachdach, Holzlamellen, Terrasse und Pool": "3D model of a modern detached house with a flat roof, timber slats, terrace and pool",
+    "Haus drehen": "Rotate the house",
+    "Uhrzeit": "Time of day",
+    "Ansicht": "View",
+    "Ganzes Haus": "Whole house",
+    "Geöffnet": "Opened up",
+    "Obergeschoss": "Upper floor",
+    "Erdgeschoss": "Ground floor",
+    "Bewegen": "Move",
+    "Nach oben": "Up",
+    "Nach links": "Left",
+    "Nach rechts": "Right",
+    "Nach unten": "Down",
+    "Zieh am Haus, es dreht sich.": "Drag the house to turn it.",
+    "— KLICKEN": "— CLICK",
+    "Du schickst Pläne, Skizzen oder Fotos, wir bauen das Modell.": "You send plans, sketches or photos, we build the model.",
+    "Das Haus hier haben wir uns ausgedacht.": "We made this house up.",
+    "3D-Modell anfragen": "Request a 3D model",
     "Managed Hosting": "Managed hosting",
     "Schnelles Hosting, Updates, Backups und Monitoring — wir halten deine Seite am Laufen.": "Fast hosting, updates, backups and monitoring — we keep your site running.",
     "Von der Mail zum Launch": "From email to launch",
@@ -299,7 +343,7 @@
     "Erste sichtbare Ergebnisse in Tagen, nicht Wochen. Pole Position ab dem ersten Sprint.": "First visible results in days, not weeks. Pole position from the very first sprint.",
     "Nicht verhandelbar": "Non-negotiable",
     "Der kompromisslose Standard.": "The uncompromising standard.",
-    "Egal welche Disziplin du wählst — diese vier Dinge liefern wir immer.": "Whichever discipline you pick — we always deliver these four things.",
+    "Diese vier Dinge bekommt jede Website von uns. Immer.": "Every website we build gets these four things. Always.",
     "Ladezeit, 60 fps. Wenn es ruckelt, ist es nicht fertig.": "Load time, 60 fps. If it stutters, it isn't finished.",
     "Jede Section funktioniert auf jedem Screen — Mobile ist Pflicht, nicht Bonus.": "Every section works on every screen — mobile is a must, not a bonus.",
     "Sichtbar": "Visible",
@@ -338,8 +382,8 @@
     "04 — Code ist Handwerk.": "04 — Code is craft.",
 
     // ---- about bio (full + <em> fragments) ----
-    "Hi, ich bin Tolunay — Gründer von Axion Studio und studierter Elektrotechniker. Technik hat mich schon immer fasziniert: Ich wollte nie nur wissen, dass etwas funktioniert, sondern warum. Aus dieser Begeisterung ist Axion Studio entstanden — ein Studio, das moderne Webauftritte mit technischem Anspruch und einem Auge fürs Detail baut. Webdesign und Entwicklung waren für mich lange mehr als ein Hobby, bevor daraus ein Studio wurde. Bei mir bekommst du keinen anonymen Dienstleister, sondern einen festen Ansprechpartner, der dein Projekt persönlich begleitet — von der ersten Idee bis zum Launch. Qualität ist mir dabei genauso wichtig wie dir.":
-      "Hi, I'm Tolunay — founder of Axion Studio and a qualified electrical engineer. Technology has always fascinated me: I never just wanted to know that something works, but why. Out of that enthusiasm Axion Studio was born — a studio that builds modern web presences with technical ambition and an eye for detail. Web design and development were more than a hobby to me for a long time before they became a studio. With me you don't get an anonymous service provider but a dedicated point of contact who personally guides your project — from the first idea to launch. Quality matters just as much to me as it does to you.",
+    "Hi, ich bin Tolunay — Gründer von Axion Studio und studierter Elektrotechniker. Technik hat mich schon immer fasziniert: Ich wollte nie nur wissen, dass etwas funktioniert, sondern warum. Aus dieser Begeisterung ist Axion Studio entstanden — ein Studio, das Websites, Apps und Software mit technischem Anspruch und einem Auge fürs Detail baut. Webdesign und Entwicklung waren für mich lange mehr als ein Hobby, bevor daraus ein Studio wurde. Bei mir bekommst du keinen anonymen Dienstleister, sondern einen festen Ansprechpartner, der dein Projekt persönlich begleitet — von der ersten Idee bis zum Launch. Qualität ist mir dabei genauso wichtig wie dir.":
+      "Hi, I'm Tolunay — founder of Axion Studio and a qualified electrical engineer. Technology has always fascinated me: I never just wanted to know that something works, but why. Out of that enthusiasm Axion Studio was born — a studio that builds websites, apps and software with technical ambition and an eye for detail. Web design and development were more than a hobby to me for a long time before they became a studio. With me you don't get an anonymous service provider but a dedicated point of contact who personally guides your project — from the first idea to launch. Quality matters just as much to me as it does to you.",
     "Hi, ich bin Tolunay — Gründer von Axion Studio und studierter Elektrotechniker. Technik hat mich schon immer fasziniert: Ich wollte nie nur wissen, dass etwas funktioniert, sondern warum.":
       "Hi, I'm Tolunay — founder of Axion Studio and a qualified electrical engineer. Technology has always fascinated me: I never just wanted to know that something works, but why.",
     "Hi, ich bin Tolunay — Gründer von Axion Studio und studierter Elektrotechniker. Technik hat mich schon immer fasziniert: Ich wollte nie nur wissen,":
@@ -347,8 +391,8 @@
     "dass": "that",
     "etwas funktioniert, sondern": "something works, but",
     "warum": "why",
-    "Aus dieser Begeisterung ist Axion Studio entstanden — ein Studio, das moderne Webauftritte mit technischem Anspruch und einem Auge fürs Detail baut. Webdesign und Entwicklung waren für mich lange mehr als ein Hobby, bevor daraus ein Studio wurde.":
-      "Out of that enthusiasm Axion Studio was born — a studio that builds modern web presences with technical ambition and an eye for detail. Web design and development were more than a hobby to me for a long time before they became a studio.",
+    "Aus dieser Begeisterung ist Axion Studio entstanden — ein Studio, das Websites, Apps und Software mit technischem Anspruch und einem Auge fürs Detail baut. Webdesign und Entwicklung waren für mich lange mehr als ein Hobby, bevor daraus ein Studio wurde.":
+      "Out of that enthusiasm Axion Studio was born — a studio that builds websites, apps and software with technical ambition and an eye for detail. Web design and development were more than a hobby to me for a long time before they became a studio.",
     "Bei mir bekommst du keinen anonymen Dienstleister, sondern einen festen Ansprechpartner, der dein Projekt persönlich begleitet — von der ersten Idee bis zum Launch. Qualität ist mir dabei genauso wichtig wie dir.":
       "With me you don't get an anonymous service provider but a dedicated point of contact who personally guides your project — from the first idea to launch. Quality matters just as much to me as it does to you.",
 
@@ -382,9 +426,11 @@
     "Was kostet eine Website bei euch?": "What does a website cost with you?",
     "Das hängt vom Umfang ab — eine Landingpage ist etwas anderes als ein mehrseitiger Auftritt mit Animationen. Nach einem kurzen Erstgespräch bekommst du ein transparentes Festpreis-Angebot. Keine versteckten Kosten, keine Überraschungen.": "It depends on the scope — a landing page is different from a multi-page site with animations. After a short intro call you get a transparent fixed-price quote. No hidden costs, no surprises.",
     "Wie lange dauert ein Projekt?": "How long does a project take?",
-    "Eine Landingpage ist oft in 1–2 Wochen live, ein größerer Auftritt in 3–6 Wochen. Den genauen Fahrplan legen wir gleich zu Beginn fest — und halten ihn.": "A landing page is often live in 1–2 weeks, a larger site in 3–6 weeks. We set the exact schedule right at the start — and we keep it.",
+    "Eine Landingpage ist oft in 1–2 Wochen live, ein größerer Auftritt in 3–6 Wochen. Apps und Firmenprogramme brauchen länger. Den genauen Fahrplan legen wir gleich zu Beginn fest — und halten ihn.": "A landing page is often live in 1–2 weeks, a larger site in 3–6 weeks. Apps and business software take longer. We set the exact schedule right at the start — and we keep it.",
     "Arbeitet ihr auch remote und deutschlandweit?": "Do you also work remotely and across Germany?",
     "Ja. Wir sitzen in Meschede, arbeiten aber remote-first für Kunden in ganz Deutschland, Österreich und der Schweiz. Ein persönlicher Ansprechpartner ist immer dabei.": "Yes. We're based in Meschede but work remote-first for clients across Germany, Austria and Switzerland. A personal contact is always included.",
+    "Baut ihr auch mehr als Websites?": "Do you build more than websites?",
+    "Ja. Wir bauen auch Apps für iPhone und Android, Web-Apps, Online-Shops und Programme, die genau zu den Abläufen in deinem Betrieb passen. Und 3D-Modelle von Bauprojekten, die sich direkt in deiner Website drehen lassen.": "Yes. We also build apps for iPhone and Android, web apps, online shops and programs that fit exactly how your business runs. And 3D models of building projects that rotate right in your website.",
     "Bietet ihr auch Hosting und Wartung?": "Do you also offer hosting and maintenance?",
     "Ja. Auf Wunsch übernehmen wir schnelles, sicheres Hosting plus laufende Pflege — Updates, Backups und Monitoring laufen automatisch. Deine Seite bleibt erreichbar, aktuell und geschützt.": "Yes. On request we handle fast, secure hosting plus ongoing care — updates, backups and monitoring run automatically. Your site stays online, current and protected.",
     "Was braucht ihr von mir zum Start?": "What do you need from me to get started?",
@@ -406,21 +452,19 @@
 
     // ---- SOLAR explorer (angebot) ----
     "Ein Standard": "One Standard",
-    "Vier Disziplinen, ein kompromissloser Standard. Jede Welt hier draußen ist ein Weg dorthin — Web Design, Development, Motion & 3D, Hosting & Wartung. Wähl einen Planeten.":
-      "Four disciplines, one uncompromising standard. Every world out here is a path to it — Web Design, Development, Motion & 3D, Hosting & Maintenance. Pick a planet.",
-    "Konzept, Art Direction, UX/UI. Wir gestalten Interfaces, die deine Besucher führen und deine Marke unverwechselbar machen — klar, präzise, durchdacht. Art Direction · UX & UI · Design Systems · Prototyping.":
-      "Concept, art direction, UX/UI. We craft interfaces that guide your visitors and make your brand unmistakable — clear, precise, considered. Art Direction · UX & UI · Design Systems · Prototyping.",
-    "Sauberer, performanter Frontend-Code. React, Next, WebGL, Headless CMS — wir wählen die Technik, die deine Seite zuverlässig unter 2 Sekunden lädt. Next.js · Headless CMS · E-Commerce · API Integrations.":
-      "Clean, performant frontend code. React, Next, WebGL, headless CMS — we pick the tech that reliably loads your site in under 2 seconds. Next.js · Headless CMS · E-Commerce · API Integrations.",
-    "GSAP, Three.js, WebGL-Shader. Bewegung, die deine Marke nicht dekoriert, sondern transportiert. Scroll Storytelling · WebGL Scenes · Microinteractions · Reels & Showcases.":
-      "GSAP, Three.js, WebGL shaders. Motion that doesn't decorate your brand but carries it. Scroll Storytelling · WebGL Scenes · Microinteractions · Reels & Showcases.",
-    "Schnelles, sicheres Hosting plus laufende Pflege: Updates, Backups, Monitoring und schneller Support. Deine Seite bleibt erreichbar, aktuell und geschützt — du musst dich um nichts kümmern. Managed Hosting · Updates & Security · Backups · Monitoring & Support.":
-      "Fast, secure hosting plus ongoing care: updates, backups, monitoring and quick support. Your site stays available, up to date and protected — you don't have to worry about a thing. Managed Hosting · Updates & Security · Backups · Monitoring & Support.",
     "Projekt starten →": "Start a project →",
     "Design anfragen →": "Request a design →",
-    "Stack besprechen →": "Discuss stack →",
     "Reel anfragen →": "Request a reel →",
     "Setup anfragen →": "Request setup →",
+    "Sechs Disziplinen, ein kompromissloser Standard. Jede Welt hier draußen ist ein Weg dorthin. Wähl einen Planeten.": "Six disciplines, one uncompromising standard. Every world out here is a path to it. Pick a planet.",
+    "Konzept, UX/UI und sauberer Code. Wir bauen Websites, die deine Besucher führen, deine Marke unverwechselbar machen und in unter 2 Sekunden laden. Websites & Landingpages · UX & UI · Design Systems · SEO & GEO.": "Concept, UX/UI and clean code. We build websites that guide your visitors, make your brand unmistakable and load in under 2 seconds. Websites & landing pages · UX & UI · Design Systems · SEO & GEO.",
+    "Apps für iPhone und Android, Web-Apps und Programme, die genau zu den Abläufen in deinem Betrieb passen. Frontend, Backend und Schnittstellen aus einer Hand. iPhone & Android · Web-Apps · Firmenprogramme · API Integrations.": "Apps for iPhone and Android, web apps and programs that fit exactly how your business runs. Front end, back end and integrations from a single source. iPhone & Android · Web apps · Custom business software · API Integrations.",
+    "Shops auf Shopify oder mit Stripe, gestaltet für deine Marke statt aus der Vorlage. Vom Produktbild bis zur Bezahlung, auch am Handy. Shopify · Stripe · Produktseiten · Checkout.": "Shops on Shopify or with Stripe, designed for your brand instead of taken from a template. From product photo to payment, on phones too. Shopify · Stripe · Product pages · Checkout.",
+    "Dein Bauprojekt in 3D, bevor der erste Stein liegt. Wir bauen das Modell und setzen es drehbar in deine Website. Architektur & Bau · Produktmodelle · Drehbar im Browser · Einbau in deine Website.": "Your building project in 3D before the first brick is laid. We build the model and place it in your website, ready to rotate. Architecture & construction · Product models · Rotates in the browser · Built into your website.",
+    "Grafiken, Animationen und Clips für Website und Social Media. Bewegung, die deine Marke nicht dekoriert, sondern transportiert. Scroll Storytelling · WebGL Scenes · Grafik & Animation · Reels & Showcases.": "Graphics, animations and clips for website and social media. Motion that doesn't decorate your brand but carries it. Scroll Storytelling · WebGL Scenes · Graphics & animation · Reels & Showcases.",
+    "Schnelles, sicheres Hosting plus laufende Pflege. Updates, Backups und Monitoring laufen automatisch — deine Seite bleibt erreichbar, aktuell und geschützt. Managed Hosting · Updates & Security · Backups · Monitoring & Support.": "Fast, secure hosting plus ongoing care. Updates, backups and monitoring run automatically — your site stays available, up to date and protected. Managed Hosting · Updates & Security · Backups · Monitoring & Support.",
+    "App anfragen →": "Request an app →",
+    "Shop anfragen →": "Request a shop →",
     "SYSTEM ONLINE — DISZIPLIN WÄHLEN": "SYSTEM ONLINE — PICK A DISCIPLINE",
 
     // ---- projekte / partner cards (CMS) ----

@@ -2093,7 +2093,7 @@ body.nav-open { overflow: hidden; }
 .page .subject__stage { --fs: min(4.65vw, 5.35vw - 7px, 68px); }
 
 .subject__bar {
-  position: absolute; inset: 0 0 auto; height: 20%;   /* eine von fünf gleich hohen Zeilen */
+  position: absolute; inset: 0 0 auto; height: calc(100% / 6);   /* eine von sechs gleich hohen Zeilen */
   transform: translateY(calc(var(--i, 0) * 100%));
   transition: transform 0.32s var(--ease-out);
   color: var(--on-accent); pointer-events: none;
@@ -2637,7 +2637,8 @@ body.nav-open { overflow: hidden; }
   transition: opacity 0.4s var(--ease-out),
               transform 0.5s var(--ease-power),
               visibility 0s 0.4s linear;
-  overflow: hidden;
+  max-height: calc(100vh - 92px);
+  overflow: hidden auto;
 }
 .solar-panel.is-open {
   opacity: 1; visibility: visible;
@@ -3302,6 +3303,155 @@ p { text-wrap: pretty; }
   margin-top: 8px;
 }
 
+/* 3D-MODELL ZUM ANFASSEN (angebot.html, haus.js) */
+a.partner-card { color: inherit; }
+@media (min-width: 760px) {
+  .partner-grid--drei { grid-template-columns: repeat(3, 1fr); }
+  .partner-card--breit { grid-column: 1 / -1; }
+}
+#modell { margin-top: -44px; padding-top: 44px; scroll-margin-top: -44px; }   /* Lenis hält beim Sprung nur 60 px Abstand, die Kopfleiste ist höher */
+.haus__buehne { display: grid; }
+.haus__text { position: relative; z-index: 1; pointer-events: none; }
+.haus__szene {
+  position: relative;
+  height: clamp(240px, min(88vw, 72vh), 620px);
+  height: clamp(240px, min(88vw, 72svh), 620px);
+  margin-inline: calc(50% - 50vw);          /* randlos wie die Betreffzeile */
+}
+/* Abendrot und Nachthimmel hinter dem Haus, --tag setzt haus.js (0 Nacht, 1 Tag) */
+.haus__szene::before {
+  content: ""; position: absolute; inset: 0;
+  background: radial-gradient(ellipse 58% 62% at 50% 52%, rgba(var(--red-glow), 0.2), transparent 72%);
+  opacity: calc(0.35 + var(--tag, 1) * 0.65);
+}
+.haus__bild, .haus__canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.haus__bild { object-fit: contain; }
+.is-live .haus__bild { visibility: hidden; }
+.haus__canvas { visibility: hidden; cursor: grab; touch-action: pan-y; }
+.is-live .haus__canvas { visibility: visible; }
+.is-held .haus__canvas { cursor: grabbing; }
+.haus__canvas:focus-visible { outline-offset: -6px; }
+.haus__tipp {
+  position: absolute; bottom: 0; left: max(clamp(20px, 4vw, 48px), 50% - 652px); margin: 0;
+  color: var(--ink-dim); font-size: 14px; pointer-events: none;
+  opacity: 0; visibility: hidden; transition: opacity 0.4s, visibility 0.4s;
+}
+.is-live .haus__tipp { opacity: 1; visibility: visible; }
+.is-turned .haus__tipp { opacity: 0; visibility: hidden; }
+.haus__zoom {
+  position: absolute; bottom: 16px; right: clamp(20px, 4vw, 48px); visibility: hidden;
+  display: flex; flex-direction: column; gap: 8px;
+}
+.is-live .haus__zoom { visibility: visible; }
+.haus__zoom .solar-zoom__btn { background: rgba(6, 3, 5, 0.72); }          /* auch vor weißer Fassade lesbar */
+.haus__zoom [aria-disabled="true"] { color: rgba(255, 255, 255, 0.35); border-color: var(--line); cursor: default; }
+/* Pfeile zum Weitergehen, nur herangezoomt: am Handy links, am Rechner neben dem Zoom */
+.haus__gehen {
+  position: absolute; bottom: 16px; left: clamp(20px, 4vw, 48px); visibility: hidden;
+  display: grid; grid-template-columns: repeat(3, auto); gap: 2px; pointer-events: none;
+}
+.is-near .is-live .haus__gehen { visibility: visible; }
+.haus__gehen .solar-zoom__btn { grid-area: 2 / 1; pointer-events: auto; background: rgba(6, 3, 5, 0.72); touch-action: none; -webkit-touch-callout: none; }
+.haus__gehen .solar-zoom__btn::before {
+  content: ""; width: 10px; height: 10px; border: solid; border-width: 2px 0 0 2px;
+  transform: rotate(var(--dreh, -45deg)) translate(1.5px, 1.5px);
+}
+.haus__gehen [data-weg="0 1"] { grid-area: 1 / 2; --dreh: 45deg; }
+.haus__gehen [data-weg="1 0"] { grid-area: 2 / 3; --dreh: 135deg; }
+.haus__gehen [data-weg="0 -1"] { grid-area: 3 / 2; --dreh: 225deg; }
+.haus__szene { -webkit-user-select: none; user-select: none; }             /* Doppelklick holt heran, statt Text zu markieren */
+
+.haus__regler { visibility: hidden; margin-top: 14px; }
+.haus__regler.is-live { visibility: visible; }
+.haus__regler:not([hidden]) {
+  display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 14px 24px;
+}
+.haus__zeit .mono { display: block; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink-dim); }
+.haus__uhr {
+  display: block; min-width: 2.6em;
+  font-family: var(--font-display); font-size: clamp(38px, 4vw, 60px); line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+.haus__sonne {
+  -webkit-appearance: none; appearance: none;
+  width: 100%; height: 48px; margin: 0; background: none; cursor: pointer;
+}
+/* Die Bahn zeigt den Tag: Nacht, Morgenrot, Mittag, Abendrot, Nacht. */
+.haus__sonne::-webkit-slider-runnable-track {
+  height: 6px;
+  background: linear-gradient(90deg, #1c2f63, #ff8a42 9%, #fff1dc 34%, #fff1dc 60%, #ff8a42 84%, #1c2f63 94%);
+}
+.haus__sonne::-moz-range-track {
+  height: 6px;
+  background: linear-gradient(90deg, #1c2f63, #ff8a42 9%, #fff1dc 34%, #fff1dc 60%, #ff8a42 84%, #1c2f63 94%);
+}
+.haus__sonne::-webkit-slider-thumb {
+  -webkit-appearance: none; appearance: none;
+  width: 18px; height: 38px; margin-top: -16px; border: 0; border-radius: 0;
+  background: var(--red); box-shadow: 0 0 0 4px var(--bg);
+}
+.haus__sonne::-moz-range-thumb {
+  width: 18px; height: 38px; border: 0; border-radius: 0;
+  background: var(--red); box-shadow: 0 0 0 4px var(--bg);
+}
+.haus__ansicht { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.haus__ansicht button {
+  min-height: 48px; padding: 0 14px;
+  border: 1px solid var(--red); color: var(--ink); background: rgba(var(--red-glow), 0.12);
+  font-size: 12px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase;
+  cursor: pointer; transition: background 0.2s, color 0.2s;
+}
+.haus__ansicht button:hover { background: rgba(var(--red-glow), 0.28); }
+.haus__ansicht [aria-pressed="true"], .haus__ansicht [aria-pressed="true"]:hover { background: var(--red); color: var(--on-accent); }
+
+.haus__fuss { display: grid; justify-items: start; gap: 18px; margin-top: 30px; }
+.haus__fuss .nav__cta { display: inline-flex; }   /* sonst bis 1080 px versteckt, siehe Kopfleiste */
+.haus__fuss p { margin: 0; color: var(--ink); }
+.haus__fuss p span { color: var(--ink-dim); }
+
+/* Enden vor dem WhatsApp-Knopf, wie die Betreffzeile */
+@media (max-width: 900px) {   /* bei großer Systemschrift untereinander, sonst ragen die Knöpfe aus der Seite */
+  .haus__ansicht { grid-template-columns: repeat(auto-fit, minmax(min(100%, max(11.4em, 40%)), 1fr)); }
+}
+@media (max-width: 680px) {   /* am Handy eine schmale Leiste unten, darüber bleibt das Bild frei */
+  .haus__gehen, .haus__zoom { bottom: 10px; }
+  .haus__gehen { left: 20px; grid-template-columns: repeat(4, auto); }
+  .haus__gehen .solar-zoom__btn { grid-area: auto; }
+  .haus__zoom { right: 20px; flex-direction: row-reverse; gap: 2px; }
+  .haus__gehen .solar-zoom__btn, .haus__zoom .solar-zoom__btn { width: 40px; height: 40px; }
+  .haus__tipp { bottom: 18px; }
+}
+@media (max-width: 680px) and (orientation: portrait) {   /* Bild, Uhrzeit und Ansichten passen auch auf kleinen Handys zugleich auf den Schirm */
+  .haus__szene { height: clamp(240px, min(88vw, 52vh), 620px); height: clamp(240px, min(88vw, 52svh), 620px); }
+  .haus__regler:not([hidden]) { gap: 8px 24px; }
+}
+@media (pointer: coarse) {   /* für den Daumen breiter */
+  .haus__sonne::-webkit-slider-thumb { width: 28px; }
+  .haus__sonne::-moz-range-thumb { width: 28px; }
+}
+@media (min-width: 681px) {
+  .haus__regler, .haus__fuss { margin-right: max(0px, 92px - 50vw + 50%); }
+  .haus__zoom { right: max(92px, 50% - 652px); }
+  .haus__gehen { left: auto; right: calc(max(92px, 50% - 652px) + 64px); }
+}
+@media (min-width: 901px) {
+  .haus__buehne > * { grid-area: 1 / 1; }
+  .haus__text { align-self: start; justify-self: start; transition: opacity 0.35s; }
+  .is-near > .haus__text { opacity: 0; }   /* herangezoomt füllt das Haus die ganze Bühne */
+  .haus__text p { max-width: min(390px, 25vw); text-shadow: 0 0 3px var(--bg), 0 0 14px var(--bg); }   /* bei flachem Blick ragt der Garten dahinter */
+  .haus__szene { height: clamp(460px, min(66vh, 54vw), 800px); }
+  .haus__szene::before { left: 20%; }
+  .haus__bild { object-position: 100% 50%; }
+  .haus__regler:not([hidden]) { grid-template-columns: auto 1fr auto; gap: 14px 36px; }
+  .haus__ansicht { grid-column: auto; }
+  .haus__fuss { grid-template-columns: 1fr auto; align-items: center; }
+}
+@media (min-width: 1181px) { .haus__ansicht { grid-template-columns: repeat(4, auto); } }
+@media (min-width: 901px) and (max-height: 600px) {   /* flaches Fenster, starker Zoom, großes Handy quer */
+  .haus__szene { height: clamp(280px, min(66vh, 54vw), 460px); }
+  .haus__tipp { left: 50%; }   /* links steht der Text bis unten */
+}
+
 /* KONTAKT page map */
 .map-wrap {
   position: relative;
@@ -3585,6 +3735,10 @@ body.nav-open .wa-fab { opacity: 0; visibility: hidden; pointer-events: none; tr
    Manche Samsung-Handys melden hover, daher auch coarse. */
 @media (max-width: 680px) and (hover: none), (max-width: 680px) and (pointer: coarse) {
   body.on-subject .wa-fab { opacity: 0; visibility: hidden; pointer-events: none; transform: translateY(120%); }
+}
+/* Am 3D-Haus (haus.js) hängt es nur am Scrollstand, nicht an der Maus: Er weicht auf jedem schmalen Fenster */
+@media (max-width: 680px) {
+  body.on-haus .wa-fab { opacity: 0; visibility: hidden; pointer-events: none; transform: translateY(120%); }
 }
 @media (max-width: 600px) {
   .wa-fab { right: 16px; bottom: 16px; width: 52px; height: 52px; }
