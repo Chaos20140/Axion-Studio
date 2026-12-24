@@ -89,7 +89,7 @@ import * as THREE from "./vendor/three.module.js";
       radius: 0.38, orbit: 3.2, speed: 0.11, angle0: 2.6, tone: 0x213339, accent: 0x6fc4cf, type: 2 },
     { id: "shop", label: "ONLINE-SHOPS", kicker: "03 — COMMERCE", title: "Online-Shops",
       cls: "COMMERCE", dist: "03",
-      text: "Shops auf Shopify oder mit Stripe, gestaltet für deine Marke statt aus der Vorlage. Vom Produktbild bis zur Bezahlung, auch am Handy. Shopify · Stripe · Produktseiten · Checkout.",
+      text: "Dein Shop, gestaltet für deine Marke statt aus der Vorlage. Vom Produktbild bis zur Bezahlung, auch am Handy. Eigenes Design · Produktseiten · Warenkorb · Checkout.",
       href: "kontakt.html", cta: "Shop anfragen →",
       radius: 0.36, orbit: 4.0, speed: 0.095, angle0: 5.1, tone: 0x2b3a2c, accent: 0xa4cc8f, type: 0 },
     { id: "modell", label: "3D-MODELLE", kicker: "04 — 3D", title: "3D-Modelle",

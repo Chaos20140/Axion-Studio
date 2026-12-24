@@ -158,11 +158,11 @@
       },
       {
         "title": "Online-Shops",
-        "desc": "Shops auf Shopify oder mit Stripe, gestaltet für deine Marke statt aus der Vorlage. Vom Produktbild bis zur Bezahlung, auch am Handy.",
+        "desc": "Dein Shop, gestaltet für deine Marke statt aus der Vorlage. Vom Produktbild bis zur Bezahlung, auch am Handy.",
         "items": [
-          "Shopify",
-          "Stripe",
+          "Eigenes Design",
           "Produktseiten",
+          "Warenkorb",
           "Checkout"
         ]
       },
