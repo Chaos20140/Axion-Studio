@@ -10,9 +10,9 @@
    geschlossene und das geöffnete Haus. Hier kommen nur die direkte
    Sonne und ihr Schatten dazu, denn die wandern mit der Uhrzeit.
 
-   Zweite WebGL-Szene der Seite neben solar.js. Sie lädt erst kurz vor
-   dem Hinscrollen und zeichnet nur, wenn sich etwas ändert und man sie
-   sieht. Klappt etwas nicht, bleibt das Standbild im HTML stehen.
+   Zweite WebGL-Szene der Seite neben solar.js. Sie lädt im Hintergrund,
+   sobald die Seite steht, und zeichnet danach nur, wenn sich etwas
+   ändert und man sie sieht. Klappt etwas nicht, bleibt das Standbild.
    ========================================================= */
 import * as THREE from "./vendor/three.module.js";
 
@@ -39,12 +39,26 @@ import * as THREE from "./vendor/three.module.js";
   const LIFT = { plot: 0, eg: 0, og: 3.4, dach: 7.2 };   // so weit gehen die Geschosse auseinander, gleich wie in Blender
   const FLOOR = { eg: 0.8, og: LIFT.og + 4.2 };   // Blickhöhe im Stockwerk, knapp über dem Boden
 
-  const near = new IntersectionObserver((entries) => {
-    if (!entries.some((e) => e.isIntersecting)) return;
-    near.disconnect();
-    load().then(build).catch(() => { controls.hidden = true; });   // Standbild und Text bleiben
-  }, { rootMargin: "900px 0px" });
-  near.observe(stage);
+  // Lädt gleich nach dem Öffnen der Seite im Hintergrund, damit das Haus beim Hinscrollen schon dasteht.
+  // Mit eingeschaltetem Datensparen erst kurz davor.
+  const near = new Promise((ok) => new IntersectionObserver((entries, io) => {
+    if (!entries.pop().isIntersecting) return;
+    io.disconnect();
+    ok();
+  }, { rootMargin: "900px 0px" }).observe(stage));
+  let begun = false;
+  const begin = () => {
+    if (begun) return;
+    begun = true;
+    const still = () => { controls.hidden = true; };   // Standbild und Text bleiben
+    if (!able()) return still();
+    load().catch(() => near.then(load)).then(build).catch(still);   // riss das Netz ab: beim Hinscrollen ein zweiter Versuch
+  };
+  near.then(begin);
+  if (!navigator.connection?.saveData) {
+    if (document.readyState === "complete") setTimeout(begin);   // erst, wenn dieses Skript ganz gelesen ist
+    else window.addEventListener("load", begin, { once: true });
+  }
 
   /* ---------- LADEN ---------- */
   const file = (name) => new URL(`../models/haus/${name}`, import.meta.url).href + new URL(import.meta.url).search;   // gleicher Cache-Stempel wie dieses Skript
@@ -53,19 +67,24 @@ import * as THREE from "./vendor/three.module.js";
     if (!r.ok) throw new Error(name);
     return r;
   };
+  // Als ImageBitmap entpackt der Browser nebenher, sonst hält das große Stoffbild die Seite an
+  const bitmap = async (name, size = {}) => createImageBitmap(await (await get(name)).blob(), size);
   const picture = async (name) => { const img = new Image(); img.src = file(name); await img.decode(); return img; };
   // Lichtkarten liegen schon kopfüber in der Datei, so gehen sie ohne Umrechnen an die Grafikkarte
   // Auf kleinen Bildschirmen reicht die halbe Kantenlänge, das spart dort rund 60 MB Speicher
-  const light = async (name) => createImageBitmap(await (await get(`licht-${name}.webp`)).blob(), small ? { resizeWidth: 1024, resizeHeight: 1024, resizeQuality: "high" } : {});
+  const light = (name) => bitmap(`licht-${name}.webp`, small ? { resizeWidth: 1024, resizeHeight: 1024, resizeQuality: "high" } : {});
+
+  function able() {
+    const gl = document.createElement("canvas").getContext("webgl2");
+    gl?.getExtension("WEBGL_lose_context")?.loseContext();
+    return !!gl;
+  }
 
   async function load() {
-    const gl = document.createElement("canvas").getContext("webgl2");
-    if (!gl) throw new Error("WebGL 2");
-    gl.getExtension("WEBGL_lose_context")?.loseContext();
     const maps = ["himmel-zu", "himmel-auf", "lampe-zu", "lampe-auf", "sonne-zu", "sonne-auf"];
     const [bin, stoffe, blatt, ...licht] = await Promise.all([
       get("haus.bin").then((r) => r.arrayBuffer()).then(unzip),
-      picture("stoffe.webp"), picture("blatt.webp"), ...maps.map(light),
+      bitmap("stoffe.webp"), picture("blatt.webp"), ...maps.map(light),
     ]);
     return { bin, stoffe, blatt, licht };
   }
@@ -253,6 +272,7 @@ import * as THREE from "./vendor/three.module.js";
       c.getContext("2d", { willReadFrequently: true }).drawImage(stoffe, (i % 4) * 512, Math.floor(i / 4) * 512, 512, 512, 0, 0, 512, 512);
       return texture(c, { wrapS: THREE.RepeatWrapping, wrapT: THREE.RepeatWrapping, colorSpace: THREE.SRGBColorSpace, anisotropy: aniso });
     });
+    stoffe.close();   // entpackt 16 MB, ab hier stecken die Stoffe in cloth
     const leafMap = texture(blatt, { colorSpace: THREE.SRGBColorSpace, anisotropy: 4 });
     const PLANT = new Set(["leaf", "grass"]);
     const LIGHT = `
@@ -490,10 +510,9 @@ import * as THREE from "./vendor/three.module.js";
 
     /* ---------- ZUSTAND ---------- */
     const hour = () => parseFloat(time.value);
-    const ENDE = parseFloat(time.defaultValue), INTRO = 3.4;   // Sekunden, in denen sich das Haus zusammensetzt
-    let yaw = -0.62, yawTo = yaw, pitch = 0.42, pitchTo = pitch, apart = reduce ? 0 : 1, apartTo = 0;
-    let grown = reduce ? INTRO : 0, seen = reduce, touched = reduce, visible = false, running = false, last = 0;
-    let sweep = !reduce, own = false, weak = false, lost = false, frames = 0;
+    let yaw = -0.62, yawTo = yaw, pitch = 0.42, pitchTo = pitch, apart = 0, apartTo = 0;   // steht vom ersten Bild an fertig da
+    let touched = reduce, visible = false, running = false, last = 0;
+    let weak = false, lost = false, timed = 0, frames = 0;
     const walk = new Map();   // gedrückte Pfeile
     let wide = 1, wideTo = 1, W = 1, H = 1, shift = 0;   // wide: Bildausschnitt, 1 = alles zu sehen
     let floor = null, inside = 0, high = 0;   // Stockwerk, wie weit man schon darin ist (0 bis 1), Höhe des Blicks
@@ -516,14 +535,14 @@ import * as THREE from "./vendor/three.module.js";
       daylight(v);
     };
     const resize = () => {
-      const w = stage.clientWidth, h = stage.clientHeight;
-      if (!w || !h) return;
+      const w = stage.clientWidth, h = stage.clientHeight, fine = weak ? 1 : Math.min(window.devicePixelRatio, small ? 1.5 : 2);
+      if (!w || !h || (w === W && h === H && fine === renderer.getPixelRatio())) return;   // setSize leert das Bild, auch bei gleicher Größe
       W = w; H = h;
       shift = w > 900 ? 0.12 + 0.07 * clamp((1300 - w) / 400, 0, 1) : 0;   // am Rechner steht links die Überschrift, das Haus rückt nach rechts, auf schmalen Fenstern weiter
-      renderer.setPixelRatio(weak ? 1 : Math.min(window.devicePixelRatio, small ? 1.5 : 2));
+      renderer.setPixelRatio(fine);
       renderer.setSize(w, h, false);
       camera.aspect = w / h;
-      if (visible && stage.classList.contains("is-live")) draw();   // sofort, sonst ist die Bühne beim Ziehen am Fenster leer
+      if (stage.classList.contains("is-live")) draw();   // sofort und auch ungesehen: setSize leert das Bild, das Standbild ist schon weg
       kick();
     };
 
@@ -588,24 +607,15 @@ import * as THREE from "./vendor/three.module.js";
       last = now;
       let moving = false;
 
-      if (seen && grown < INTRO) {
-        grown += dt;
+      // Die ersten drei Sekunden unter rund 22 Bildern je Sekunde: gröber zeichnen und nicht von selbst weiterdrehen
+      if (timed < 3) {
+        timed += dt;
         frames++;
-        if (sweep) {
-          const k = step(0.5, INTRO, grown);
-          setHour(RISE + 0.5 + (ENDE - RISE - 0.5) * k);
-          if (!own) { apart = 1 - k; place(); }
+        if (timed >= 3 && timed / frames > 0.045) {
+          weak = touched = true;
+          lawn.forEach((l) => { l.visible = false; });
+          resize();
         }
-        if (grown >= INTRO) {
-          sweep = false;
-          // Unter rund 22 Bildern je Sekunde: gröber zeichnen und nicht von selbst weiterdrehen
-          if (grown / frames > 0.045) {
-            weak = touched = true;
-            lawn.forEach((l) => { l.visible = false; });
-            resize();
-          }
-        }
-        moving = true;
       }
       if (!touched && !from) {
         yawTo += dt * 0.11 * Math.min(1, LAP - yawTo + 0.05);
@@ -616,7 +626,7 @@ import * as THREE from "./vendor/three.module.js";
       const k = reduce ? 1 : 1 - Math.pow(0.0015, dt);
       yaw += (yawTo - yaw) * k;
       pitch += (pitchTo - pitch) * k;
-      if ((!sweep || own) && Math.abs(apartTo - apart) > 0.0005) {
+      if (Math.abs(apartTo - apart) > 0.0005) {
         apart += (apartTo - apart) * k;
         place();
         moving = true;
@@ -819,11 +829,10 @@ import * as THREE from "./vendor/three.module.js";
       turn();
       kick();
     });
-    time.addEventListener("input", () => { sweep = false; setHour(hour()); kick(); });
+    time.addEventListener("input", () => { setHour(hour()); kick(); });
     views.addEventListener("click", (e) => {
       const b = e.target.closest("button"), to = b?.dataset.ansicht;
       if (!to) return;
-      own = true;
       apartTo = to === "zu" ? 0 : 1;
       if (FLOOR[to]) {
         turned();
@@ -885,7 +894,8 @@ import * as THREE from "./vendor/three.module.js";
       scene.traverse((o) => { if (o.isMesh) meshes.push(o); });
       const warm = async (o) => {
         renderer.compile(o, camera, scene);
-        if (!parallel) { renderer.info.programs.forEach((p) => p.getUniforms()); await breathe(); }
+        if (!parallel) renderer.info.programs.forEach((p) => p.getUniforms());
+        await breathe();
       };
       renderer.setRenderTarget(new THREE.WebGLRenderTarget(1, 1));
       for (const o of meshes) if (o.castShadow) {
@@ -907,21 +917,20 @@ import * as THREE from "./vendor/three.module.js";
     let job = Promise.resolve();
     const prepare = () => (job = job.then(upload, upload));   // nie zwei zugleich, warm() tauscht Materialien
     place();
-    setHour(reduce ? ENDE : RISE + 0.5);
+    setHour(parseFloat(time.defaultValue));
     await prepare();
-    if (!lost) controls.classList.add("is-live");
+    if (!lost) {
+      resize();
+      draw();   // das erste Bild schon jetzt, beim Hinscrollen soll nichts mehr umspringen
+      controls.classList.add("is-live");
+    }
     watch();
     window.addEventListener("resize", watch);
     turn();
     new ResizeObserver(resize).observe(stage);
     const sharp = () => window.matchMedia(`(resolution: ${window.devicePixelRatio}dppx)`).addEventListener("change", () => { resize(); sharp(); }, { once: true });
     sharp();   // auf einen Bildschirm mit anderer Pixeldichte gezogen
-    new IntersectionObserver((entries) => {
-      const e = entries.pop();
-      visible = e.isIntersecting;
-      if (e.intersectionRatio > 0.35) seen = true;
-      kick();
-    }, { threshold: [0, 0.36] }).observe(stage);
+    new IntersectionObserver((entries) => { visible = entries.pop().isIntersecting; kick(); }).observe(stage);
     document.addEventListener("visibilitychange", () => { last = 0; kick(); });
   }
 })();
